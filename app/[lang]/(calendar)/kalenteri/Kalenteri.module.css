@@ -235,3 +235,13 @@
     --event-not-open: var(--yellow-700);
   }
 }
+
+.status {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-family: monospace;
+}
+
+.status:empty {
+  display: none;
+}

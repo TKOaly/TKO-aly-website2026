@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import styles from "./Kalenteri.module.css"
-import { useState, ReactNode, useMemo, useCallback } from "react"
+import { useState, useMemo, useCallback } from "react"
 import type { Event, ProcessedEvent } from "./types"
 import { useTranslation } from "@/app/i18n/client"
 import { getEventList } from "./eventApiConnection"
@@ -89,15 +89,20 @@ export default function Calendar() {
     return processEvents(eventsList as Event[])
   }, [eventsList, error])
 
-  let viewContent: ReactNode
-
+  let status: string | null = null
   if (isLoading) {
-    viewContent = <p>{t("event.loading.calendar")}</p>
+    status = t("event.loading.calendar")
   } else if (error) {
-    viewContent = <p>{t("event.notExist.calendar")}</p>
-  } else {
-    viewContent = (
-      <>
+    status = t("event.notExist.calendar")
+  }
+
+  return (
+    <div id={styles.calendarColor}>
+      <div className={styles.container}>
+        <h1 className={styles.title}>{t("event.calendar")}</h1>
+        <p role="status" className={styles.status}>
+          {status}
+        </p>
         <div className={styles.desktopOnly}>
           <CalendarDesktop
             events={processedEvents}
@@ -110,15 +115,6 @@ export default function Calendar() {
             onMonthChange={handleMonthChange}
           />
         </div>
-      </>
-    )
-  }
-
-  return (
-    <div id={styles.calendarColor}>
-      <div className={styles.container}>
-        <h1 className={styles.title}>{t("event.calendar")}</h1>
-        {viewContent}
       </div>
     </div>
   )

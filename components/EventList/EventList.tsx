@@ -12,16 +12,15 @@ import {
   statusOf,
   Swatch,
   upcomingEvents,
-} from "./calendarShared"
-import styles from "./UpcomingList.module.css"
-import type { ProcessedEvent } from "./types"
+} from "@/app/[lang]/(calendar)/kalenteri/calendarShared"
+import styles from "./EventList.module.css"
+import type { ProcessedEvent } from "@/app/[lang]/(calendar)/kalenteri/types"
 
-export default function UpcomingList({
+export default function EventList({
   events,
   className,
 }: {
   events: ProcessedEvent[]
-  /** Extra class for the list element. */
   className?: string
 }) {
   const { t, lang } = useTranslation()
@@ -65,7 +64,7 @@ export default function UpcomingList({
   )
 }
 
-export function UpcomingPanel({
+export function EventListPanel({
   events,
   ready = true,
 }: {
@@ -80,7 +79,7 @@ export function UpcomingPanel({
       <h2 className={styles.panelTitle}>{t("event.upcomingTitle")}</h2>
       <div className={styles.panelWrap}>
         {ready ? (
-          <UpcomingList events={upcoming} className={styles.panelList} />
+          <EventList events={upcoming} className={styles.panelList} />
         ) : null}
       </div>
     </>

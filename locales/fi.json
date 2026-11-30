@@ -312,8 +312,8 @@
     "canNotCancel": "Ilmoittautuminen on sitova",
     "responsible": "Vastuuhenkilö",
     "notExist": {
-      "event": "Tapahtumaa ei ole olemassa",
-      "calendar": "Tapahtumia ei ole olemassa"
+      "event": "Tapahtumaa ei löytynyt",
+      "calendar": "Tapahtumia ei löytynyt"
     },
     "price": "Hinta",
     "registrationLink": "Ilmoittautuminen",
