@@ -10,9 +10,9 @@ import {
   formatTime,
   shortMonth,
   statusOf,
-  Swatch,
   upcomingEvents,
-} from "@/app/[lang]/(calendar)/kalenteri/calendarShared"
+} from "@/lib/calendarShared"
+import Swatch from "@/components/Swatch/Swatch"
 import styles from "./EventList.module.css"
 import type { ProcessedEvent } from "@/app/[lang]/(calendar)/kalenteri/types"
 

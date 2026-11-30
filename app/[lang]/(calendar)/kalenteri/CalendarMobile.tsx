@@ -13,10 +13,10 @@ import {
   formatTime,
   LEGEND,
   statusOf,
-  Swatch,
   upcomingEvents,
   weekdayHeaders,
-} from "./calendarShared"
+} from "@/lib/calendarShared"
+import Swatch from "@/components/Swatch/Swatch"
 import styles from "./CalendarMobile.module.css"
 import type { ProcessedEvent } from "./types"
 import EventList from "@/components/EventList/EventList"
