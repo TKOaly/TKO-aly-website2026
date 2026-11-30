@@ -6,7 +6,7 @@ import { useState, useMemo, useCallback } from "react"
 import type { Event, ProcessedEvent } from "./types"
 import { useTranslation } from "@/app/i18n/client"
 import { getEventList } from "./eventApiConnection"
-import { STATUS_COLORS } from "./calendarShared"
+import { STATUS_COLORS } from "@/lib/calendarShared"
 import CalendarDesktop from "./CalendarDesktop"
 import CalendarMobile from "./CalendarMobile"
 

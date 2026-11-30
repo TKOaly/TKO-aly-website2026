@@ -1,4 +1,4 @@
-import type { ProcessedEvent } from "./types"
+import type { ProcessedEvent } from "@/app/[lang]/(calendar)/kalenteri/types"
 
 /** Locale for dates in the given site language. */
 export function dateLocale(lang: string | string[]) {
@@ -56,30 +56,4 @@ export function upcomingEvents(events: ProcessedEvent[]) {
   return events
     .filter(event => new Date(event.starts) >= today)
     .sort((a, b) => new Date(a.starts).getTime() - new Date(b.starts).getTime())
-}
-
-export function Swatch({
-  color,
-  hollow = false,
-  size = 12,
-}: {
-  color: string
-  hollow?: boolean
-  size?: number
-}) {
-  return (
-    <span
-      aria-hidden
-      style={{
-        display: "inline-block",
-        flexShrink: 0,
-        boxSizing: "border-box",
-        width: size,
-        height: size,
-        ...(hollow
-          ? { border: `2px solid ${color}` }
-          : { backgroundColor: color }),
-      }}
-    />
-  )
 }
