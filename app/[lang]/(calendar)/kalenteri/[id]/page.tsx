@@ -8,7 +8,7 @@ import { useTranslation } from "@/app/i18n/client"
 import styles from "../Kalenteri.module.css"
 import { processEvents } from "../page"
 import { upcomingEvents } from "../calendarShared"
-import UpcomingList, { UpcomingPanel } from "../UpcomingList"
+import EventList, { EventListPanel } from "@/components/EventList/EventList"
 import pageStyles from "./EventPage.module.css"
 import Card from "@/components/Cards/Card"
 import Drawer from "@/components/Drawer/Drawer"
@@ -271,7 +271,7 @@ const EventPage = ({ params }: { params: Promise<{ id: string }> }) => {
         <BackButton />
         <div className={pageStyles.detailLayout}>
           <Card wide className={pageStyles.detailList}>
-            <UpcomingPanel
+            <EventListPanel
               events={processedEvents}
               ready={!isEventsListLoading && !eventsListError}
             />
@@ -297,7 +297,7 @@ const EventPage = ({ params }: { params: Promise<{ id: string }> }) => {
           title={t("event.upcomingTitle")}
         >
           {!isEventsListLoading && !eventsListError ? (
-            <UpcomingList events={upcoming} />
+            <EventList events={upcoming} />
           ) : null}
         </Drawer>
       </div>

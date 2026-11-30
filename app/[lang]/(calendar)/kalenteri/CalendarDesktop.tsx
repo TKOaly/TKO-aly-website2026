@@ -14,7 +14,7 @@ import Terminal from "@/components/Cards/Terminal"
 
 import { dateLocale, formatTime, LEGEND, Swatch } from "./calendarShared"
 import styles from "./CalendarDesktop.module.css"
-import { UpcomingPanel } from "./UpcomingList"
+import { EventListPanel } from "@/components/EventList/EventList"
 import type { ProcessedEvent } from "./types"
 
 export default function CalendarDesktop({
@@ -73,7 +73,7 @@ export default function CalendarDesktop({
       </ul>
 
       <Card wide className={styles.listCard}>
-        <UpcomingPanel events={events} />
+        <EventListPanel events={events} />
       </Card>
 
       <Terminal

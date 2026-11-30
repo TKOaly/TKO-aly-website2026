@@ -19,7 +19,7 @@ import {
 } from "./calendarShared"
 import styles from "./CalendarMobile.module.css"
 import type { ProcessedEvent } from "./types"
-import UpcomingList from "./UpcomingList"
+import EventList from "@/components/EventList/EventList"
 
 const dayKey = (date: Date) =>
   `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
@@ -274,7 +274,7 @@ export default function CalendarMobile({
         hidden={tab !== "list"}
         className={styles.panel}
       >
-        <UpcomingList events={upcoming} />
+        <EventList events={upcoming} />
       </div>
     </div>
   )
