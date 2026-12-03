@@ -273,14 +273,6 @@ function Navbar({
                           <Image src={sectionImages[id].image} alt="" />
                         </div>
                       )}
-                      <div className={styles.megaMenuHeader}>
-                        <h3 className={styles.megaMenuTitle}>
-                          {section.labels[lang]}
-                        </h3>
-                        <p className={styles.megaMenuDescription}>
-                          {section.descriptions[lang]}
-                        </p>
-                      </div>
                       <ul className={styles.megaMenuLinks}>
                         {section.links.map(link => (
                           <li key={link.href}>
