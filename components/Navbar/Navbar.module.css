@@ -330,32 +330,6 @@
   object-fit: contain;
 }
 
-/* Left descriptive header panel */
-.megaMenuHeader {
-  flex: 0 0 220px;
-  padding-right: var(--space-8);
-  border-right: 2px solid var(--neutral-100);
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.megaMenuTitle {
-  font-family: monospace;
-  font-size: 1.1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.megaMenuDescription {
-  font-family: sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
 /* Links grid */
 .megaMenuLinks {
   flex: 1;
