@@ -20,5 +20,3 @@ export const isEventCreationFromVisible = () =>
 
 export const isEventSubmissionEnabled = () =>
   process.env.SUBMIT_EVENT_CREATION_FORM === "true"
-
-export const isLoginEnabled = () => process.env.LOGIN_ENABLED === "true"
