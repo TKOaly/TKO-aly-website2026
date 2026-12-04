@@ -7,16 +7,13 @@ Tältä sivulta löydät yhdistyksen kokouksissa hyväksytyt pitkäaikaiset doku
 
 Jos etsit tenttejä, löytyvät ne [tärpistöstä](https://tarpisto.tko-aly.fi/).
 
-
 Jos löydät listasta puutteita, voit ottaa yhteyttä [sihteeriin](/hallitus#Sihteeri).
-
 
 ## Säännöt
 
 - [Säännöt](/saannot)
 
 - [Äänestys- ja vaalijärjestys](/attachments/aanestys_ja_vaalijarjestys.pdf)
-
 
 ## Ohjesäännöt, strategiat ja suunnitelmat
 
@@ -32,7 +29,6 @@ Jos löydät listasta puutteita, voit ottaa yhteyttä [sihteeriin](/hallitus#Sih
 
 <!-- - [Alustava strategia](/attachments/alustava_strategia-pdf)-->
 
-
 ## Käyttäytyminen
 
 - [Turvallisemman tilan periaatteet](/attachments/turvallisemman_tilan_periaatteet.pdf)
@@ -40,7 +36,6 @@ Jos löydät listasta puutteita, voit ottaa yhteyttä [sihteeriin](/hallitus#Sih
 - [Keskusteluohjesäännöt](/attachments/keskusteluohjesaannot.pdf)
 
 - [Gurulan säännöt](/attachments/gurulan_saannot.pdf)
-
 
 ## Tietosuoja
 
