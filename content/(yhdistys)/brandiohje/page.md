@@ -38,6 +38,6 @@ Kankaalla väriin käytetään kirkkaampaa sävyä, jotta ihmissilmään väri o
 
 ## Haalarit
 
-TKO-älyn haalarit käyttävät oranssimpaa sävyä keltaisesta #ffffff. Epävirallisessa käytössä näytöllä värin hexkoodi on #ffcc33. 
+TKO-älyn haalarit käyttävät oranssimpaa sävyä keltaisesta #ffffff. Epävirallisessa käytössä näytöllä värin hexkoodi on #ffcc33.
 
 -->
