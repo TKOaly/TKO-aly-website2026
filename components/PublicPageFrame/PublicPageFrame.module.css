@@ -138,9 +138,12 @@
 .page :global(h4) > :global(a)::before,
 .page :global(h5) > :global(a)::before,
 .page :global(h6) > :global(a)::before {
-  color: var(--color-text);
+  color: var(--color-text-muted);
+  opacity: 0.6;
   margin-right: 0.4em;
-  transition: color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease;
 }
 
 .page :global(h1) > :global(a)::before {
@@ -161,6 +164,11 @@
 }
 .page :global(h6) > :global(a)::before {
   content: "#####";
+}
+
+/* Opt out per page with `headingMarks: false` in the front matter. */
+.page.noHeadingMarks :global(:is(h2, h3, h4, h5, h6)) > :global(a)::before {
+  content: none;
 }
 
 .page :global(h1),
@@ -189,6 +197,7 @@
 .page :global(h5) > :global(a):hover::before,
 .page :global(h6) > :global(a):hover::before {
   color: var(--color-link);
+  opacity: 1;
 }
 
 .page :global(h1),

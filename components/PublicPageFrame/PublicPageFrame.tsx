@@ -26,11 +26,13 @@ export default function PublicPageFrame({
   pages = [],
   sourceFile,
   translationMissing = false,
+  headingMarks = true,
 }: {
   children: ReactNode
   pages?: PageLink[]
   sourceFile: string
   translationMissing?: boolean
+  headingMarks?: boolean
 }) {
   const pathname = usePathname()
   const frameRef = useRef<HTMLDivElement>(null)
@@ -133,7 +135,10 @@ export default function PublicPageFrame({
             </Card>
           </aside>
 
-          <main id="main-content" className={styles.page}>
+          <main
+            id="main-content"
+            className={`${styles.page} ${headingMarks ? "" : styles.noHeadingMarks}`}
+          >
             <Terminal
               className={styles.pageTerminal}
               barTitle={`${pageName}.md`}

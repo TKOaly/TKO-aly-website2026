@@ -1,6 +1,7 @@
 ---
 title: "Säännöt"
 description: "TKO-äly ry:n säännöt, jotka on hyväksytty yhdistysrekisteriin 22.10.2025."
+headingMarks: false
 ---
 
 **Nämä säännöt on hyväksytty yhdistysrekisteriin 22.10.2025.**
