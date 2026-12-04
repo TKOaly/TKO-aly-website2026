@@ -55,6 +55,7 @@ export default async function PublicPage(props: Props) {
       pages={pages}
       sourceFile={page.file}
       translationMissing={page.lang !== lang}
+      headingMarks={frontmatter?.headingMarks !== false}
     >
       <Content />
     </PublicPageFrame>

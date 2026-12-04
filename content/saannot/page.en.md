@@ -1,6 +1,7 @@
 ---
 title: "Rules"
 description: "The rules of TKO-äly ry, approved by the Finnish Register of Associations on 22 October 2025."
+headingMarks: false
 ---
 
 **These rules were approved by the Finnish Register of Associations on 22 October 2025.**
