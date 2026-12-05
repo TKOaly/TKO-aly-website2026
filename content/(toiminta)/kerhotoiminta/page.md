@@ -60,7 +60,7 @@ Muita opiskelutiloja ovat esimerkiksi Unicafen lähettyvistä löytyvä Alapaja 
 
 ## Kerhotoiminta
 
-TKO-älyllä on paljon pienimuotoista kerhotoiminta, joista monista löytyy omat porukkansa. TKO-älyllä ei ole virallisia kerhoja, mutta meiltä löytyy paljon samantyylistä toimintaa.
+TKO-älyllä on paljon pienimuotoista kerhotoiminta, joista monista löytyy omat porukkansa. TKO-älyllä ei ole virallisia kerhoja, mutta meiltä löytyy paljon samantyylistä toimintaa. Kerhotoiminnasta ja sen budjetoinnista vastaa [kerhotoimintavastaava](/hallitus#kerhotoimintavastaava).
 
 Huomaathan että kaikessa toiminnassamme noudatetaan [turvallisemman tilan periaatteita](/attachments/turvallisemman_tilan_periaatteet.pdf).
 
