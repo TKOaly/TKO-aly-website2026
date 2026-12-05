@@ -25,7 +25,11 @@ TKO-älyn yhdistyksen säännöt löytyvät sivulta [Säännöt](/saannöt). Jos
 
 ## Dokumentit
 
-Järjestön viralliset dokumentit, kuten ohjesäännöt ja strategiat, löytyvät sivulta [Dokumentit](/dokumentit). Pöytäkirja-arkisto löytyy [arkistosta](https://arkisto.tko-aly.fi/), ja tenttiarkisto [tärpistöstä](https://tarpisto.tko-aly.fi/).
+Järjestön viralliset dokumentit, kuten ohjesäännöt ja strategiat, löytyvät sivulta [Dokumentit](/dokumentit). Pöytäkirja-arkisto löytyy [arkistosta](#arkisto).
+
+## Arkisto
+
+TKO-älyn vanhat hallitusten ja yhdistysten kokousten pöytäkirjat löytyvät järjestön [arkistosta](https://arkisto.tko-aly.fi/). Vanhat tentit löytyvät tenttiarkisto [tärpistöstä](https://tarpisto.tko-aly.fi/).
 
 ## Tunnukset
 
