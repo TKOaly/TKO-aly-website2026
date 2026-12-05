@@ -1,5 +1,6 @@
 {
   "nav": {
+    "submenu": "Alavalikko",
     "openMenu": "Avaa valikko",
     "closeMenu": "Sulje valikko"
   },

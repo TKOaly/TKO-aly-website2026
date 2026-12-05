@@ -1,5 +1,6 @@
 [
   {
+    "href": "/yhdistys",
     "labels": {
       "fi": "Yhdistys",
       "en": "Association"
@@ -91,6 +92,7 @@
     ]
   },
   {
+    "href": "/toiminta",
     "labels": {
       "fi": "Toiminta",
       "en": "Activities"
@@ -176,9 +178,11 @@
           "en": "Add event"
         }
       }
-    ]
+    ],
+    "href": "/kalenteri"
   },
   {
+    "href": "/turvallisuus",
     "labels": {
       "fi": "Turvallisuus",
       "en": "Safety"
@@ -213,6 +217,7 @@
     ]
   },
   {
+    "href": "/fukseille",
     "labels": {
       "fi": "Fukseille",
       "en": "For freshmen"
@@ -255,6 +260,7 @@
     ]
   },
   {
+    "href": "/yritykset",
     "labels": {
       "fi": "Yritykset",
       "en": "Companies"

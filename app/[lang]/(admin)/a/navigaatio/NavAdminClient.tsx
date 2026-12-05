@@ -12,6 +12,7 @@ interface NavLink {
 }
 
 interface NavSection {
+  href: string
   labels: Record<string, string>
   descriptions: Record<string, string>
   links: NavLink[]
@@ -44,6 +45,7 @@ export default function NavAdminClient({
     en: "",
     descFi: "",
     descEn: "",
+    href: "",
   })
 
   const [newLink, setNewLink] = useState({
@@ -63,11 +65,17 @@ export default function NavAdminClient({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ items: sections }),
+        body: JSON.stringify({
+          items: sections.map(section => ({
+            ...section,
+            href: section.href?.trim() ?? "",
+          })),
+        }),
       })
 
       if (!res.ok) {
-        throw new Error("Failed to save.")
+        const body = await res.json().catch(() => null)
+        throw new Error(body?.error ?? "Failed to save.")
       }
 
       setStatus({ type: "success", message: "Navigation saved successfully!" })
@@ -83,8 +91,9 @@ export default function NavAdminClient({
   }
 
   const handleAddSection = () => {
-    if (!newSection.fi || !newSection.en) return
+    if (!newSection.fi || !newSection.en || !newSection.href) return
     const newSec: NavSection = {
+      href: newSection.href,
       labels: {
         fi: newSection.fi,
         en: newSection.en,
@@ -96,8 +105,15 @@ export default function NavAdminClient({
       links: [],
     }
     setSections([...sections, newSec])
-    setNewSection({ fi: "", en: "", descFi: "", descEn: "" })
+    setNewSection({ fi: "", en: "", descFi: "", descEn: "", href: "" })
   }
+
+  const setSectionHref = (index: number, href: string) =>
+    setSections(
+      sections.map((section, i) =>
+        i === index ? { ...section, href } : section,
+      ),
+    )
 
   const moveSection = (index: number, direction: -1 | 1) => {
     const newIndex = index + direction
@@ -211,6 +227,16 @@ export default function NavAdminClient({
               }
               type="text"
             />
+            <Field
+              required
+              label="Heading link"
+              id="newSectionHref"
+              value={newSection.href}
+              onChange={e =>
+                setNewSection({ ...newSection, href: e.target.value })
+              }
+              type="text"
+            />
             <button
               type="button"
               onClick={handleAddSection}
@@ -259,6 +285,14 @@ export default function NavAdminClient({
                 >
                   {section.descriptions?.fi} / {section.descriptions?.en}
                 </p>
+                <Field
+                  required
+                  label="Heading link"
+                  id={`sectionHref${index}`}
+                  value={section.href ?? ""}
+                  onChange={e => setSectionHref(index, e.target.value)}
+                  type="text"
+                />
                 <button
                   type="button"
                   onClick={() =>

@@ -1,5 +1,6 @@
 {
   "nav": {
+    "submenu": "Submenu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },

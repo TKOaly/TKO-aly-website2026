@@ -140,6 +140,42 @@
   background: var(--yellow-600);
 }
 
+.sectionHeading {
+  position: relative;
+  display: flex;
+}
+
+.sectionHeading:hover,
+.open .sectionHeading {
+  background: var(--yellow-600);
+}
+
+.sectionLink {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  text-decoration: none;
+}
+
+.dropdownToggle.sectionLink:hover,
+.dropdownToggle.sectionLink:focus {
+  background: transparent;
+}
+
+.sectionToggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding-left: var(--space-2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sectionToggle:focus-visible {
+  opacity: 1;
+}
+
 /* ── Mega menu (full-width section dropdowns) ── */
 .navItem {
   position: relative;
@@ -240,10 +276,7 @@
   gap: var(--space-8);
 }
 
-/* Show mega menu on hover or keyboard focus-within */
-.navItem:hover .megaMenu,
-.navItem:focus .megaMenu,
-.navItem:focus-within .megaMenu {
+.megaMenuOpen {
   display: flex;
 }
 
@@ -260,12 +293,9 @@
   pointer-events: none;
 }
 
-/* eslint-disable css/use-baseline */
-.navbar:has(.primaryList .navItem:hover) .megaMenuBackdrop,
-.navbar:has(.primaryList .navItem:focus-within) .megaMenuBackdrop {
+.megaMenuBackdropVisible {
   display: block;
 }
-/* eslint-enable css/use-baseline */
 
 /* Decorative mascot tile on the far left */
 .megaMenuImage {

@@ -58,6 +58,7 @@ export interface NavLink {
 }
 
 export interface NavSection {
+  href: string
   labels: Record<string, string>
   descriptions: Record<string, string>
   links: NavLink[]
@@ -68,6 +69,7 @@ const translations: Record<Lang, Record<string, string>> = {
     signOut: "Kirjaudu ulos",
     signIn: "Kirjaudu",
     openMenu: "Avaa valikko",
+    submenu: "Alavalikko",
     opensInNewWindow: "avautuu uuteen ikkunaan",
     switchToEnglishLabel: "Vaihda sivuston kieli englanniksi",
     switchToFinnishLabel: "Vaihda sivuston kieli suomeksi",
@@ -76,6 +78,7 @@ const translations: Record<Lang, Record<string, string>> = {
     signOut: "Sign out",
     signIn: "Sign in",
     openMenu: "Open menu",
+    submenu: "Submenu",
     opensInNewWindow: "opens in a new window",
     switchToEnglishLabel: "Switch the site language to English",
     switchToFinnishLabel: "Switch the site language to Finnish",
@@ -106,7 +109,7 @@ export const isActiveLink = (link: NavLink, path: string) =>
   !link.external && link.href === path
 
 export const isActiveSection = (section: NavSection, path: string) =>
-  section.links.some(link => isActiveLink(link, path))
+  path === section.href || section.links.some(link => isActiveLink(link, path))
 
 function sectionKey(section: NavSection) {
   return (section.labels.fi || section.labels.en)
@@ -235,25 +238,46 @@ function Navbar({
                 <li
                   key={id}
                   className={`${styles.navItem} ${isOpen ? styles.open : ""}`}
-                  onMouseEnter={() => setOpenId(id)}
-                  onMouseLeave={() =>
+                  onPointerEnter={event => {
+                    if (event.pointerType === "mouse") setOpenId(id)
+                  }}
+                  onPointerLeave={event => {
+                    if (event.pointerType !== "mouse") return
                     setOpenId(current => (current === id ? null : current))
-                  }
+                  }}
+                  onBlur={event => {
+                    if (event.currentTarget.contains(event.relatedTarget))
+                      return
+                    setOpenId(current => (current === id ? null : current))
+                  }}
                 >
-                  <button
-                    type="button"
-                    className={`${styles.dropdownToggle} ${isActiveSection(section, path) ? styles.activeSection : ""}`}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    ref={el => {
-                      toggleRefs.current[id] = el
-                    }}
-                    onClick={() =>
-                      setOpenId(current => (current === id ? null : id))
-                    }
+                  <div
+                    className={`${styles.sectionHeading} ${isActiveSection(section, path) ? styles.activeSection : ""}`}
                   >
-                    {section.labels[lang]} ▼
-                  </button>
+                    <ClientLink
+                      href={section.href}
+                      className={`${styles.dropdownToggle} ${styles.sectionLink}`}
+                      aria-current={path === section.href ? "page" : undefined}
+                      onClick={() => setOpenId(null)}
+                    >
+                      {section.labels[lang]} <span aria-hidden>▼</span>
+                    </ClientLink>
+                    <button
+                      type="button"
+                      className={`${styles.dropdownToggle} ${styles.sectionToggle}`}
+                      aria-label={`${t("submenu")}: ${section.labels[lang]}`}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      ref={el => {
+                        toggleRefs.current[id] = el
+                      }}
+                      onClick={() =>
+                        setOpenId(current => (current === id ? null : id))
+                      }
+                    >
+                      <span aria-hidden>▼</span>
+                    </button>
+                  </div>
                   <div
                     id={panelId}
                     className={`${styles.megaMenu} ${isOpen ? styles.megaMenuOpen : ""}`}

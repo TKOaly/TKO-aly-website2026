@@ -3,6 +3,9 @@ import { getServerSession } from "next-auth/next"
 import { config as authOptions } from "@/auth"
 import { saveNavbar } from "@/lib/navbar"
 
+/** A heading link is a site path ("/kalenteri") or a full web address. */
+const sectionHrefPattern = /^(\/(?!\/)\S*|https?:\/\/\S+)$/
+
 function isValidNavbar(items: unknown): boolean {
   if (!Array.isArray(items)) return false
   return items.every(section => {
@@ -12,6 +15,12 @@ function isValidNavbar(items: unknown): boolean {
     if (
       !("descriptions" in section) ||
       typeof section.descriptions !== "object"
+    )
+      return false
+    if (
+      !("href" in section) ||
+      typeof section.href !== "string" ||
+      !sectionHrefPattern.test(section.href)
     )
       return false
     if (!("links" in section) || !Array.isArray(section.links)) return false
@@ -36,7 +45,10 @@ export async function POST(req: Request) {
 
     if (!isValidNavbar(items)) {
       return NextResponse.json(
-        { error: "Invalid payload format" },
+        {
+          error:
+            "Invalid payload format. Heading links must start with / or https://",
+        },
         { status: 400 },
       )
     }
