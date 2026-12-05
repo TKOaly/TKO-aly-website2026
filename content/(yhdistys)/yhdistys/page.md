@@ -3,7 +3,11 @@ title: "Yhdistys"
 description: "Mikä tää järjestö on"
 ---
 
-TKO-äly ry on yleishyödyllinen opiskelijajärjestö, joka sai alkunsa syksyllä 1988. Järjestö tuottaa edunvalvontaa ja vapaa-ajan tapahtumia. Tältä sivulta voit lukea järjestömme byrokratioista, kun taas toiminnastamme löytyy enemmän sivulta [Toiminta](/toiminta).
+TKO-äly ry on Helsingin yliopiston tietojenkäsittelytieteen ja datatieteen opiskelijoiden, eli “käpistelijöiden” ainejärjestö. Järjestö on perustettu 10.11.1988, jolloin oppiaineen nimi oli vielä tietojenkäsittelyoppi. Siitä tulee myös yhdistyksen nimen alkuosa “TKO”. Vuoden 1989 loppuun mennessä jäseniä oli kertynyt 118, ja nykyään jäseniä on noin 1 000. TKO-äly on myös Kumpulan suurin ainejärjestö.
+
+Nykyään TKO-äly ajaa opiskelijoiden etua opintoasioissa ja järjestää moninaista vapaa-ajan toimintaa.
+
+Yhdistys toimii Helsingin yliopiston ylioppilaskunnan alaisuudessa. Toimintaa rahoitetaan jäsenmaksuilla sekä IT-alan yritysten tuella. TKO-äly on Helsingin yliopiston matemaattis-luonnontieteellisten opiskelijajärjestöjen yhteistyöjärjestö Matlu ry:n jäsen
 
 Kategoriassa on seuraavat alasivut:
 
