@@ -31,7 +31,7 @@ TKO-äly ry / TKTO
 PL 68  
 00014 Helsingin yliopisto
 
-Järjestön opiskelijahuone Gurula sijaitsee Kumpulan kampuksella Exactumissa huone DK115,  
+Järjestön opiskelijahuone Gurula sijaitsee Kumpulan kampuksella [Exactumissa huone DK115](/attachments/exactumin_kartta.pdf),  
 Pietari Kalmun katu 5  
 00560 Helsinki
 
