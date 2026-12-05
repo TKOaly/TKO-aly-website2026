@@ -17,7 +17,7 @@ TKO-älyltä löytyy erinäistä toimintaa kerhohuoneellamme, kuten videopelailu
 
 ## Excursiot
 
-TKO-äly tekee lukuisia vierailuja eli excursioita vuodessa. Excursioita on yritysvierailut ja kulttuuritapahtumat. Lue lisää sivulta [Excursiot](/excursiot).
+TKO-äly tekee lukuisia retkiä eli excursioita vuodessa. Excursioita on mm. yritysvierailut ja kulttuuritapahtumat. Lue lisää sivulta [Excursiot](/excursiot).
 
 ## Huvitoiminta
 
