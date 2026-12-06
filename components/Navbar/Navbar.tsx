@@ -126,7 +126,7 @@ function Navbar({
 }) {
   const { data: session, status } = useSession()
   const params = useParams()
-  const lang = (params?.lang as Lang) || "fi"
+  const lang: Lang = params?.lang === "en" ? "en" : "fi"
   const path = pathWithoutLang(usePathname())
   const isMobileView = useMatchMediaQuery("lg")
   const toggleLanguage = useToggleLanguage(lang)
