@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
 import { League_Gothic } from "next/font/google"
+import { notFound } from "next/navigation"
 import { getServerSession } from "next-auth/next"
 
 import { config as authOptions } from "@/auth"
 import Providers from "@/components/Providers"
 import SkipLink from "@/components/SkipLink/SkipLink"
 import { getAsyncTranslation } from "@/app/i18n"
+import { languages } from "@/app/i18n/config"
 import "../globals.css"
 
 const headingFont = League_Gothic({
@@ -44,6 +46,7 @@ export default async function RootLayout({
   params: Promise<{ lang: string }>
 }>) {
   const { lang } = await params
+  if (!languages.includes(lang)) notFound()
   const { t } = await getAsyncTranslation(lang)
   const session = await getServerSession(authOptions)
 
@@ -56,6 +59,8 @@ export default async function RootLayout({
     </html>
   )
 }
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return [{ lang: "fi" }, { lang: "en" }]

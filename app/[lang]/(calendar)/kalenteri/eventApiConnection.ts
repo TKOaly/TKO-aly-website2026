@@ -28,6 +28,11 @@ export async function getEventById(id: number): Promise<Event | undefined> {
   return response.json()
 }
 
+// The events list is ~7 MB, over Next's 2 MB data cache limit, so it cannot use
+// fetch's `next.revalidate`. Cache it in-process for a short time instead.
+const LIST_TTL_MS = 30_000
+const listCache = new Map<string, { at: number; data: Event[] }>()
+
 export async function getEventList(
   fromDate?: Date,
 ): Promise<Event[] | undefined> {
@@ -43,12 +48,17 @@ export async function getEventList(
 
   const targetUrl = `${baseUrl.replace(/\/$/, "")}/api/events/list?${params}`
 
+  const cached = listCache.get(targetUrl)
+  if (cached && Date.now() - cached.at < LIST_TTL_MS) {
+    return cached.data
+  }
+
   const response = await fetch(targetUrl, {
     headers: {
       Accept: "application/json",
       "X-Token": secret,
     },
-    next: { revalidate: 10 },
+    cache: "no-store",
   })
 
   if (!response.ok) {
@@ -57,5 +67,8 @@ export async function getEventList(
     )
   }
 
-  return response.json()
+  const data: Event[] = await response.json()
+  if (listCache.size > 50) listCache.clear()
+  listCache.set(targetUrl, { at: Date.now(), data })
+  return data
 }
