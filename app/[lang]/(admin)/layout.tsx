@@ -11,12 +11,9 @@ export default function AdminLayout({
   return (
     <>
       <Navbar />
-      <div
-        className={styles.admin}
-        style={{ display: "flex", minHeight: "100vh" }}
-      >
+      <div className={styles.admin}>
         <AdminSidebar />
-        <div style={{ flex: 1, padding: "2rem" }}>{children}</div>
+        <div className={styles.content}>{children}</div>
       </div>
     </>
   )

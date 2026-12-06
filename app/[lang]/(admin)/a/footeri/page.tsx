@@ -22,7 +22,7 @@ const FooterManagementPage = async ({
         gap: "1rem",
         maxWidth: "800px",
         margin: "0 auto",
-        padding: "2rem",
+        padding: "var(--admin-page-padding, 2rem)",
       }}
     >
       <PageHeader

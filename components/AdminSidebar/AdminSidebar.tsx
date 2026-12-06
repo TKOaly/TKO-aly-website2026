@@ -1,11 +1,20 @@
 "use client"
 
-import { isEventCreationFromVisible } from "@/lib/featureFlags"
+import { Menu } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
+
+import { useTranslation } from "@/app/i18n/client"
+import Drawer from "@/components/Drawer/Drawer"
+import { isEventCreationFromVisible } from "@/lib/featureFlags"
+
+import styles from "./AdminSidebar.module.css"
 
 export default function AdminSidebar() {
   const pathname = usePathname()
+  const { t } = useTranslation()
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   const navItems = [
     { href: "/a/navigaatio", label: "Navigation" },
@@ -23,49 +32,49 @@ export default function AdminSidebar() {
   const langPrefix =
     pathParts[1] && pathParts[1] !== "a" ? `/${pathParts[1]}` : ""
 
+  const links = (
+    <nav className={styles.links} aria-label="Admin Menu">
+      {navItems.map(item => {
+        const href = `${langPrefix}${item.href}`
+        return (
+          <Link
+            key={item.href}
+            href={href}
+            className={styles.link}
+            aria-current={pathname.startsWith(href) ? "page" : undefined}
+          >
+            {item.label}
+          </Link>
+        )
+      })}
+    </nav>
+  )
+
   return (
-    <aside
-      style={{
-        width: "250px",
-        minWidth: "250px",
-        borderRight: "1px solid var(--color-border)",
-        padding: "2rem 1rem",
-        display: "flex",
-        flexDirection: "column",
-        gap: "0.5rem",
-      }}
-    >
-      <h3
-        style={{ margin: "0 0 1rem 0.5rem", color: "var(--color-text-muted)" }}
+    <>
+      <aside className={styles.sidebar}>
+        <h3 className={styles.heading}>Admin Menu</h3>
+        {links}
+      </aside>
+
+      {/* Narrow screens: a floating button opens the menu in a drawer. */}
+      <button
+        type="button"
+        className={styles.fab}
+        onClick={() => setDrawerOpen(true)}
+        aria-haspopup="dialog"
       >
-        Admin Menu
-      </h3>
-      <nav style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-        {navItems.map(item => {
-          const href = `${langPrefix}${item.href}`
-          const isActive = pathname.startsWith(href)
-          return (
-            <Link
-              key={item.href}
-              href={href}
-              style={{
-                padding: "0.5rem",
-                borderRadius: "4px",
-                textDecoration: "none",
-                fontWeight: isActive ? "bold" : "normal",
-                backgroundColor: isActive
-                  ? "var(--color-surface-active)"
-                  : "transparent",
-                color: isActive
-                  ? "var(--color-text)"
-                  : "var(--color-text-muted)",
-              }}
-            >
-              {item.label}
-            </Link>
-          )
-        })}
-      </nav>
-    </aside>
+        <Menu size={18} aria-hidden /> Admin Menu
+      </button>
+
+      <Drawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        closeLabel={t("common.close")}
+        title="Admin Menu"
+      >
+        {links}
+      </Drawer>
+    </>
   )
 }
