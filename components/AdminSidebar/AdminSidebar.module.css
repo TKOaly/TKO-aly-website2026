@@ -1,0 +1,75 @@
+.sidebar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 250px;
+  min-width: 250px;
+  padding: var(--space-8) var(--space-4);
+  border-right: 1px solid var(--color-border);
+}
+
+.heading {
+  margin: 0 0 var(--space-4) var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Doubled class: outranks the admin area's default link colour. */
+.link.link {
+  padding: var(--space-2);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.link.link[aria-current="page"] {
+  background: var(--color-surface-active);
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+.fab {
+  display: none;
+}
+
+/* Matches the width where the Drawer closes itself (min-width: 1025px). */
+@media (max-width: 1024px) {
+  .sidebar {
+    display: none;
+  }
+
+  .links .link {
+    padding: var(--space-3);
+  }
+
+  /* Doubled class: outranks the admin area's default button styles. */
+  .fab.fab {
+    position: fixed;
+    z-index: 50; /* below the navbar menus (998+) */
+    right: var(--space-4);
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0 var(--space-5);
+    border: 3px solid var(--neutral-900);
+    background: var(--yellow);
+    color: var(--neutral-900);
+    box-shadow: 3px 3px 0 var(--neutral-900);
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .fab.fab:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+}

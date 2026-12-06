@@ -265,6 +265,8 @@ export default function NavAdminClient({
                 marginBottom: "1rem",
                 display: "flex",
                 justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: "1rem",
                 alignItems: "center",
                 backgroundColor:
                   selectedSectionIndex === index
@@ -272,7 +274,7 @@ export default function NavAdminClient({
                     : "transparent",
               }}
             >
-              <div>
+              <div style={{ flex: "1 1 16rem", minWidth: 0 }}>
                 <strong>
                   {section.labels.fi} / {section.labels.en}
                 </strong>
@@ -425,6 +427,8 @@ export default function NavAdminClient({
                   marginBottom: "0.5rem",
                   display: "flex",
                   justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  gap: "1rem",
                   alignItems: "center",
                 }}
               >

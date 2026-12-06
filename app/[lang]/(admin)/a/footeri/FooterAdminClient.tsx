@@ -166,6 +166,8 @@ export default function FooterAdminClient({
                 marginBottom: "1rem",
                 display: "flex",
                 justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: "1rem",
                 alignItems: "center",
               }}
             >
