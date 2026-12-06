@@ -20,6 +20,7 @@ export default function AdminSidebar() {
     { href: "/a/navigaatio", label: "Navigation" },
     { href: "/a/footeri", label: "Footer" },
     { href: "/a/sponsorit", label: "Sponsors" },
+    { href: "/a/kuvat", label: "Images" },
   ]
 
   if (isEventCreationFromVisible()) {
