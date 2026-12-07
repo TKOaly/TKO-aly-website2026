@@ -12,20 +12,20 @@ import { isDevEnv } from "@/lib/featureFlags"
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
-const BUCKET = process.env.S3_BUCKET ?? "website-images"
+const BUCKET = process.env.MINIO_BUCKET ?? "website"
 
 const globalForS3 = globalThis as unknown as { s3?: S3Client }
 
 const s3 =
   globalForS3.s3 ??
   new S3Client({
-    endpoint: process.env.S3_ENDPOINT,
-    region: process.env.S3_REGION ?? "garage",
+    endpoint: process.env.MINIO_ENDPOINT,
+    region: process.env.MINIO_REGION ?? "garage",
     // Garage and MinIO expect /<bucket>/<key> instead of <bucket>.<host>
     forcePathStyle: true,
     credentials: {
-      accessKeyId: process.env.S3_ACCESS_KEY ?? "",
-      secretAccessKey: process.env.S3_SECRET_KEY ?? "",
+      accessKeyId: process.env.MINIO_ACCESS_KEY ?? "",
+      secretAccessKey: process.env.MINIO_SECRET_KEY ?? "",
     },
   })
 
