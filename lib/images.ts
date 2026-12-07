@@ -19,7 +19,7 @@ const globalForS3 = globalThis as unknown as { s3?: S3Client }
 const s3 =
   globalForS3.s3 ??
   new S3Client({
-    endpoint: process.env.MINIO_ENDPOINT,
+    endpoint: process.env.MINIO_URL,
     region: process.env.MINIO_REGION ?? "garage",
     // Garage and MinIO expect /<bucket>/<key> instead of <bucket>.<host>
     forcePathStyle: true,
