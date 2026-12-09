@@ -3,7 +3,7 @@ title: "Pöytäjuhlat"
 description: "TKO-älyn sitsit, pöytäjuhlat ja vuosijuhlat"
 ---
 
-TKO-äly järjestää akateemisia pöytäjuhlia monta kertaa vuodessa. 
+TKO-äly järjestää akateemisia pöytäjuhlia monta kertaa vuodessa.
 
 Sitsit ja pöytäjuhlat tarkoittavat vähän eri asioita, mutta yksinkertaistettuna pöytäjuhlat viittaavat arvokkaampaan versioon sitseistä.
 
@@ -27,7 +27,7 @@ Vuosijuhlilla pukukoodi on "tumma puku", jota avataan enemmän vujuosiossa.
 
 ### Laulut
 
-Useimmiten sitseillä on laulunjohtaja, joka aloittaa laulut, jotta kukin pöytä ei möykkäisi omaan tahtiinsa. Tietysti kuka vaan voi aloittaa laulun sopivalla hetkellä, mutta on huomaavaista kertoa muillekin, mitä lauletaan ja miltä sivulta lauluvihkossa (läsyssä) tai laulukirjassa sanat löytyvät. Laulujen sävelet ovat usein tutuista lauluista ja oudommatkin viisut oppii kyllä korvakuulolta aika äkkiä. 
+Useimmiten sitseillä on laulunjohtaja, joka aloittaa laulut, jotta kukin pöytä ei möykkäisi omaan tahtiinsa. Tietysti kuka vaan voi aloittaa laulun sopivalla hetkellä, mutta on huomaavaista kertoa muillekin, mitä lauletaan ja miltä sivulta lauluvihkossa (läsyssä) tai laulukirjassa sanat löytyvät. Laulujen sävelet ovat usein tutuista lauluista ja oudommatkin viisut oppii kyllä korvakuulolta aika äkkiä.
 
 Ei myöskään tarvitse olla mikään kultakurkku, jotta uskaltaa avata suunsa opiskelijajuhlissa. Erään sanonnan mukaan "teekkari laulaa mielummin kuin hyvin", ja tämä pätee yhtä hyvin meillä.
 
@@ -40,7 +40,6 @@ Normaalietiketin mukaan ruokaa ei kuulu aloittaa kunnes lähellä istuvat ovat s
 Itse sitsien aikana ei kannata juoda liikaa, että jaksaa loppuun asti. Omat juomat eivät ole kiellettyjä, mutta esimerkiksi omaa pulloa ei kannata ottaa pöytään. Jatkoilla on sitten hyvin aikaa riehua.
 
 Sitsietikettia ei kannata stressata, ja etikettia saa rikkoa jos se ei häiritse muita. Jälkiruokaa kohden etiketin tärkeys vähenee, mutta silloinkin on kohteliasta olla häiritsemättä muita. Tiedämme, että sääntöjen määrä helposti ahdistaa, mutta tavat oppii nopeasti. Jos olo tuntuu epävarmalta, yleisesti ottaen hyvä vinkki on tarkkailla mitä muut tekevät.
-
 
 ## Vuosijuhlat
 
@@ -66,4 +65,4 @@ Vujuilla lauluissa ei (ennen jälkiruokaa) kuulu hakata pöytiä tai laulaa här
 
 Vuosijuhlilla on lähtökohtaisesti sama etiketti kun sitseillä. Vuosijuhlissa on kuitenkin poikkeuksia. Jos tulet juhlille avecin kanssa, on tapana tulla paikalle hänen kanssa ja katsoa hänen perään. Ennestään tuntemattomille pöytäseurueen jäsenille on kohteliasta esittäytyä.
 
-Vujuille ei ole tapana ottaa omia juomia, toki välillä tärkeä akateeminen konferenssi kutsuu vessaan. 
+Vujuille ei ole tapana ottaa omia juomia, toki välillä tärkeä akateeminen konferenssi kutsuu vessaan.

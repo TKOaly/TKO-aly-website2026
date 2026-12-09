@@ -6,6 +6,7 @@ description: "Kaikki info fukseja varten"
 Tervetuloa opiskelemaan tietojenkäsittelytiedettä Helsingin yliopistoon!
 
 Alla muutama vinkki, joiden avulla pääset alkuun:
+
 - Vuoden 2026 fuksien Telegram-ryhmä (pyydä [tuutorilta](https://fuksiwiki.tko-aly.fi/Tuutorit) linkki)
 - [Syksyn 2026 aikataulu HY:n sivuilla](https://guide.student.helsinki.fi/fi/artikkeli/orientaatio-ja-tuutorointi-0) (valitse koulutusohjelmaksi Tietojenkäsittelytieteen kandiohjelma)
 - [Syksyn 2026 aikautulu Fuksiwikissä](https://fuksiwiki.tko-aly.fi/Syksyn_aikataulu)

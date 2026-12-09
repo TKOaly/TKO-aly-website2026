@@ -22,30 +22,34 @@ Hallinnon opiskelijaedustajat, eli hallopedit, tavoittaa sähköpostilla hallope
 Löydät Helsingin yliopiston hallopedien listauksen myös Halloped-järjestelmästä
 
 **Matemaattis-luonnontieteellisen tiedekunnan tiedekuntaneuvosto**  
-Tiedekuntaneuvosto käyttää päätösvaltaa tiedekunnan tasolla. Sen opiskelijajäsenet on valittu vuosiksi 2026 – 2028 ja toimikausi on kaksi (2) vuotta.  
+Tiedekuntaneuvosto käyttää päätösvaltaa tiedekunnan tasolla. Sen opiskelijajäsenet on valittu vuosiksi 2026 – 2028 ja toimikausi on kaksi (2) vuotta.
+
 - Minea Lundström (varajäsen Joar Jensén)
 - Aki LAaksonen (varajäsen YiHao Chen)
 - Ahmad Awan (varajäsen Kalpa Korottage Don)
 - Eetu Raunio (varajäsen Yinuo Zhao)
-​​​​​​- ​Buddhima Senarathna (varajäsen Kamlesh Kumar)
+  ​​​​​​- ​Buddhima Senarathna (varajäsen Kamlesh Kumar)
 - Elias Heiskanen (varajäsen Mohima Chowdhury)
 - ​​​​​​​Arushi ARora (varajäsen Rabeya Swachho)
 - ​​​​​​​Taavi Heikkilä (varajäsen Yelyzaveta Larkina)
 
+**Tietojenkäsittelytieteen kandiohjelman johtoryhmä**
 
-**Tietojenkäsittelytieteen kandiohjelman johtoryhmä**  
 - Matti Averio (ei varajäsentä)
 - Esamatti Karvonen (ei varajäsentä)
 
-**Tietojenkäsittelytieteen maisteriohjelman johtoryhmä**  
+**Tietojenkäsittelytieteen maisteriohjelman johtoryhmä**
+
 - Henri Peurasaari (varajäsen Md Rabiul Khan)
 - Timo Paloneva (varajäsen Viljami Ilola)
 
-**Datatieteen maisteriohjelman johtoryhmä**  
+**Datatieteen maisteriohjelman johtoryhmä**
+
 - Niko Petjakko (varajäsen Dhyey Sampat)
 - Henrietta Homm (varajäsen Dominik Répás)
 
-**Bachelor’s Programme in Science –kandiohjelman johtoryhmä**  
+**Bachelor’s Programme in Science –kandiohjelman johtoryhmä**
+
 - Artem Mkrtychyan (varajäsen Jamila Shulekha)
 - Joel Sam Johnson (varajäsen Hriday Agrawal)
 
