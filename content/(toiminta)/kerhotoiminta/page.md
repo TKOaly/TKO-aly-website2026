@@ -57,7 +57,6 @@ Kampukselta löytyy myös muita hyviä hengailutiloja. Lähimpänä on Gurulaa e
 
 Muita opiskelutiloja ovat esimerkiksi Unicafen lähettyvistä löytyvä Alapaja (BK107), ja 2. kerroksen Yläpaja (B221). Exactumin käytävä on monelle rento paikka työskennellä, ja sieltä löytyy henkilökunnan sisäänkäynnin vierestä puhelinkoppi (ei kartalla). Varattavia työskentelytiloja löytyy paljon kampuskirjastosta.
 
-
 ## Kerhotoiminta
 
 TKO-älyllä on paljon pienimuotoista kerhotoiminta, joista monista löytyy omat porukkansa. TKO-älyllä ei ole virallisia kerhoja, mutta meiltä löytyy paljon samantyylistä toimintaa. Kerhotoiminnasta ja sen budjetoinnista vastaa [kerhotoimintavastaava](/hallitus#kerhotoimintavastaava).

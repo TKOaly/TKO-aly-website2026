@@ -33,5 +33,4 @@ Yritysexcuista vastaa [yritysvastaavat](/hallitus#yritysvastaava).
 
 ## Muut excut
 
-Kulttuuri- ja yritysexcujen lisäksi jäsenet voivat järjestää sattumanvaraisia muita excuja. Näistä on nähty mm. luontoexcuja ja julkisen liikeen excuja. 
-
+Kulttuuri- ja yritysexcujen lisäksi jäsenet voivat järjestää sattumanvaraisia muita excuja. Näistä on nähty mm. luontoexcuja ja julkisen liikeen excuja.

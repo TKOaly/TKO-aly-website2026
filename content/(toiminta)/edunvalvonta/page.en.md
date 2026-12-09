@@ -17,7 +17,6 @@ Bodies with decision-making power include the management groups at department le
 
 -- bleep bloop --
 
-
 ## Want to join?
 
 Parties and shared pastimes also have their place in student advocacy. Without them it would be impossible for a subject association to get people involved in advocacy work. In TKO-äly advocacy work is above all the task of the board and the active members, especially the chair, the vice chair and the study officers. Other people are always needed too, as there is plenty of work for those willing to do it, and the association would not otherwise get anywhere in its activities. TKO-äly announces new tasks, for example, on Telegram channels and the mailing list. It is therefore good to follow them, but taking your own initiative is the most important thing.
