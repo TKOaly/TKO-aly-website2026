@@ -49,7 +49,7 @@ const sectionImages: Record<
     corner: true,
   },
   fukseille: { image: sittingDuck },
-  yritykset: { image: neko, bg: "hsl(310 80% 65%)" }, // rip in peace
+  palvelut: { image: neko, bg: "hsl(310 80% 65%)" },
 }
 
 export interface NavLink {

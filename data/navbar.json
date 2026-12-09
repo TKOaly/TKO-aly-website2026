@@ -35,6 +35,14 @@
         "external": false
       },
       {
+        "href": "/tuotteet",
+        "labels": {
+          "fi": "Tuotteet",
+          "en": "Products"
+        },
+        "external": false
+      },
+      {
         "href": "/saannot",
         "labels": {
           "fi": "Säännöt",
@@ -168,6 +176,14 @@
         "external": false
       },
       {
+        "href": "https://jobs.tko-aly.fi/",
+        "labels": {
+          "fi": "Job board",
+          "en": "Job board"
+        },
+        "external": true
+      },
+      {
         "href": "/readme",
         "labels": {
           "fi": "README-lehti",
@@ -282,12 +298,185 @@
         "external": true
       },
       {
+        "href": "https://courses.tko-aly.fi/",
+        "labels": {
+          "fi": "Kurssikartta",
+          "en": "Course map"
+        },
+        "external": true
+      },
+      {
         "href": "/jaseneksi",
         "labels": {
           "fi": "Jäseneksi?",
           "en": "Become a member"
         },
         "external": false
+      }
+    ]
+  },
+  {
+    "href": "/palvelut",
+    "labels": {
+      "fi": "Palvelut",
+      "en": "Services"
+    },
+    "descriptions": {
+      "fi": "Lista TKO-älyn verkkosivuista ja -sovelluksista.",
+      "en": "A list of TKO-äly's webpages and -apps."
+    },
+    "links": [
+      {
+        "href": "/palvelut",
+        "labels": {
+          "fi": "Palvelut",
+          "en": "Services"
+        },
+        "external": false
+      },
+      {
+        "href": "https://blog.tko-aly.fi/",
+        "labels": {
+          "fi": "Blogi",
+          "en": "Blog"
+        },
+        "external": true
+      },
+      {
+        "href": "https://jobs.tko-aly.fi/",
+        "labels": {
+          "fi": "Job board",
+          "en": "Job board"
+        },
+        "external": true
+      },
+      {
+        "href": "https://bbat.tko-aly.fi/",
+        "labels": {
+          "fi": "Velat & maksut (Bbat)",
+          "en": "Debts & payments (Bbat)"
+        },
+        "external": true
+      },
+      {
+        "href": "https://courses.tko-aly.fi/",
+        "labels": {
+          "fi": "Kurssikartta",
+          "en": "Course map"
+        },
+        "external": true
+      },
+      {
+        "href": "https://heppa.tko-aly.fi/",
+        "labels": {
+          "fi": "Elokuvaäänestykset",
+          "en": "Movie voting"
+        },
+        "external": true
+      },
+      {
+        "href": "https://panini.tko-aly.fi/",
+        "labels": {
+          "fi": "Paninit",
+          "en": "Paninis"
+        },
+        "external": true
+      },
+      {
+        "href": "https://tarpisto.tko-aly.fi/",
+        "labels": {
+          "fi": "Tärpistö",
+          "en": "Tärpistö"
+        },
+        "external": true
+      },
+      {
+        "href": "https://arkisto.tko-aly.fi/",
+        "labels": {
+          "fi": "Pöytäkirja-arkisto",
+          "en": "Minute-archive"
+        },
+        "external": true
+      },
+      {
+        "href": "https://tekis.kuvat.fi/",
+        "labels": {
+          "fi": "Valokuvagalleria",
+          "en": "Gallery"
+        },
+        "external": true
+      },
+      {
+        "href": "https://kjyr.tko-aly.fi/",
+        "labels": {
+          "fi": "KJYR",
+          "en": "KJYR"
+        },
+        "external": true
+      },
+      {
+        "href": "https://tko-aly.fi/kulari",
+        "labels": {
+          "fi": "Kululaskut",
+          "en": "Kularis"
+        },
+        "external": true
+      },
+      {
+        "href": "https://passi.tko-aly.fi/",
+        "labels": {
+          "fi": "Fuksipassi",
+          "en": "Fresherpass"
+        },
+        "external": true
+      },
+      {
+        "href": "https://fuksiwiki.tko-aly.fi/",
+        "labels": {
+          "fi": "Fuksiwiki",
+          "en": "Fresherwiki"
+        },
+        "external": true
+      },
+      {
+        "href": "https://wiki.tko-aly.fi/",
+        "labels": {
+          "fi": "Hallintowiki",
+          "en": "Adminwiki"
+        },
+        "external": true
+      },
+      {
+        "href": "https://rv.tko-aly.fi/",
+        "labels": {
+          "fi": "RV-tili",
+          "en": "RV-account"
+        },
+        "external": true
+      },
+      {
+        "href": "https://gur.tko-aly.fi/",
+        "labels": {
+          "fi": "RV statistikkaa",
+          "en": "RV statistics"
+        },
+        "external": true
+      },
+      {
+        "href": "https://info.tko-aly.fi/",
+        "labels": {
+          "fi": "Infonäyttö",
+          "en": "Infoscreen"
+        },
+        "external": true
+      },
+      {
+        "href": "https://grafana.tko-aly.fi/",
+        "labels": {
+          "fi": "Grafana",
+          "en": "Grafana"
+        },
+        "external": true
       }
     ]
   }
