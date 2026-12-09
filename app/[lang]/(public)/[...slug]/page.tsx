@@ -17,9 +17,7 @@ import type { NavSection } from "@/components/Navbar/Navbar"
 type Props = { params: Promise<{ lang: string; slug: string[] }> }
 
 const load = (page: ContentPage) =>
-  import(
-    `../../../../content/${page.category}/${page.slug}/${page.filename}`
-  )
+  import(`../../../../content/${page.category}/${page.slug}/${page.filename}`)
 
 async function resolve({ params }: Props) {
   const { lang: rawLang, slug } = await params

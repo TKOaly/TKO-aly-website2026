@@ -6,7 +6,7 @@ export type Lang = "fi" | "en"
 const contentDir = join(process.cwd(), "content")
 const extensions = ["md", "mdx"] as const
 const slugPattern = /^[A-Za-z0-9-]+$/
-const suffixPattern = (lang: Lang) => lang === "en" ? ".en" : ""
+const suffixPattern = (lang: Lang) => (lang === "en" ? ".en" : "")
 
 export interface ContentPage {
   slug: string
@@ -68,14 +68,7 @@ export function findPage(slug: string, lang: Lang): ContentPage | null {
     pages.find(
       page =>
         page.slug === slug &&
-        existsSync(
-          join(
-            contentDir,
-            page.category,
-            page.slug,
-            page.filename,
-          ),
-        ),
+        existsSync(join(contentDir, page.category, page.slug, page.filename)),
     ) ?? null
   )
 }
