@@ -37,18 +37,19 @@ const sectionImages: Record<
 > = {
   yhdistys: { image: fuksiDuck, bg: "hsl(200 90% 72%)" },
   toiminta: { image: orangeCat, bg: "hsl(40 50% 80%)" },
-  tapahtumat: {
+  kalenteri: {
     image: runningMan,
     bg: "hsl(140 55% 72%)",
     flush: true,
   },
   turvallisuus: {
+    // rip in peace
     image: aviatorDuck,
     bg: "hsl(200 90% 72%)",
     corner: true,
   },
   fukseille: { image: sittingDuck },
-  yritykset: { image: neko, bg: "hsl(310 80% 65%)" },
+  yritykset: { image: neko, bg: "hsl(310 80% 65%)" }, // rip in peace
 }
 
 export interface NavLink {
