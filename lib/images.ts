@@ -1,35 +1,19 @@
 import {
-  CreateBucketCommand,
   GetObjectCommand,
-  HeadBucketCommand,
   ListObjectsV2Command,
   PutObjectCommand,
-  S3Client,
 } from "@aws-sdk/client-s3"
 import { randomUUID } from "node:crypto"
 
-import { isDevEnv } from "@/lib/featureFlags"
+import { BUCKET, ensureDevBucket, s3 } from "@/lib/s3"
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
-const BUCKET = process.env.MINIO_BUCKET ?? "website"
-
-const globalForS3 = globalThis as unknown as { s3?: S3Client }
-
-const s3 =
-  globalForS3.s3 ??
-  new S3Client({
-    endpoint: process.env.MINIO_URL,
-    region: process.env.MINIO_REGION ?? "garage",
-    // Garage and MinIO expect /<bucket>/<key> instead of <bucket>.<host>
-    forcePathStyle: true,
-    credentials: {
-      accessKeyId: process.env.MINIO_ACCESS_KEY ?? "",
-      secretAccessKey: process.env.MINIO_SECRET_KEY ?? "",
-    },
-  })
-
-if (process.env.NODE_ENV !== "production") globalForS3.s3 = s3
+/**
+ * Folder in the bucket. It is not part of the public key or URL. Images
+ * uploaded before the folder existed are still in the bucket root.
+ */
+const PREFIX = "images/"
 
 /**
  * Detects the image type from the file's magic bytes. The type the browser
@@ -63,25 +47,6 @@ export function sniffImageType(
   return null
 }
 
-let bucketReady = false
-
-/**
- * In dev the bucket does not exist yet, so create it. In production the bucket
- * is provisioned by hand. Images are served through /api/images/<key>, so the
- * bucket itself can stay private.
- */
-async function ensureDevBucket() {
-  if (bucketReady || !isDevEnv()) return
-
-  try {
-    await s3.send(new HeadBucketCommand({ Bucket: BUCKET }))
-  } catch {
-    await s3.send(new CreateBucketCommand({ Bucket: BUCKET }))
-  }
-
-  bucketReady = true
-}
-
 /** Same-origin URL, served by app/api/images/[key]/route.ts. */
 export function getPublicImageUrl(key: string) {
   return `/api/images/${key}`
@@ -102,7 +67,7 @@ export async function uploadImage(
   await s3.send(
     new PutObjectCommand({
       Bucket: BUCKET,
-      Key: key,
+      Key: PREFIX + key,
       Body: body,
       ContentType: type.contentType,
       CacheControl: "public, max-age=31536000, immutable",
@@ -126,35 +91,45 @@ export async function listImages(): Promise<StoredImage[]> {
     new ListObjectsV2Command({ Bucket: BUCKET, MaxKeys: 1000 }),
   )
 
-  return (result.Contents ?? [])
-    .filter(object => object.Key)
-    .sort(
-      (a, b) =>
-        (b.LastModified?.getTime() ?? 0) - (a.LastModified?.getTime() ?? 0),
-    )
-    .slice(0, 200)
-    .map(object => ({
-      key: object.Key!,
-      url: getPublicImageUrl(object.Key!),
-      uploadedAt: object.LastModified?.toISOString() ?? null,
-    }))
+  return (
+    (result.Contents ?? [])
+      .map(object => {
+        const path = object.Key ?? ""
+        const key = path.startsWith(PREFIX) ? path.slice(PREFIX.length) : path
+        return { key, modified: object.LastModified }
+      })
+      // Leaves out everything else in the bucket, such as data/*.json
+      .filter(({ key }) => IMAGE_KEY_PATTERN.test(key))
+      .sort(
+        (a, b) => (b.modified?.getTime() ?? 0) - (a.modified?.getTime() ?? 0),
+      )
+      .slice(0, 200)
+      .map(({ key, modified }) => ({
+        key,
+        url: getPublicImageUrl(key),
+        uploadedAt: modified?.toISOString() ?? null,
+      }))
+  )
 }
 
-export async function getImage(key: string) {
+/** Returns null if there is no object at the given path in the bucket. */
+async function getObject(path: string) {
   try {
-    const object = await s3.send(
-      new GetObjectCommand({ Bucket: BUCKET, Key: key }),
-    )
-    if (!object.Body) return null
-
-    return {
-      body: object.Body.transformToWebStream(),
-      contentType: object.ContentType ?? "application/octet-stream",
-      contentLength: object.ContentLength,
-      etag: object.ETag,
-    }
+    return await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: path }))
   } catch (error) {
     if ((error as { name?: string }).name === "NoSuchKey") return null
     throw error
+  }
+}
+
+export async function getImage(key: string) {
+  const object = (await getObject(PREFIX + key)) ?? (await getObject(key))
+  if (!object?.Body) return null
+
+  return {
+    body: object.Body.transformToWebStream(),
+    contentType: object.ContentType ?? "application/octet-stream",
+    contentLength: object.ContentLength,
+    etag: object.ETag,
   }
 }
