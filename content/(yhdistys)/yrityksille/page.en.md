@@ -15,7 +15,7 @@ A partnership is the most versatile and significant way to be visible and to sup
 
 ### Annual celebration sponsorship
 
-TKO-äly's annual celebration is a yearly academic table party whose participants range from freshmen who have just started their studies to graduates and even professors. In addition to other visibility, the main sponsor of the annual celebration gets a speech at the main celebration. The celebration has about 100 participants, and more at the larger celebrations held every fifth year. The main celebration is held in a Helsinki restaurant, and the afterparty is often in the Alina hall of the Uusi ylioppilastalo. The annual celebration is an excellent way to be visible especially among slightly older computer science students.
+TKO-äly's annual celebration is a yearly academic table party whose participants range from freshers who have just started their studies to graduates and even professors. In addition to other visibility, the main sponsor of the annual celebration gets a speech at the main celebration. The celebration has about 100 participants, and more at the larger celebrations held every fifth year. The main celebration is held in a Helsinki restaurant, and the afterparty is often in the Alina hall of the Uusi ylioppilastalo. The annual celebration is an excellent way to be visible especially among slightly older computer science students.
 
 ### Overall advertisements
 
