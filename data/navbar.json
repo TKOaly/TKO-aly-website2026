@@ -11,67 +11,44 @@
     },
     "links": [
       {
+        "href": "/yhdistys",
+        "labels": {
+          "fi": "Yhdistys",
+          "en": "Association"
+        },
+        "external": false
+      },
+      {
         "href": "/hallitus",
         "labels": {
           "fi": "Hallitus",
           "en": "Board"
-        }
+        },
+        "external": false
       },
       {
         "href": "/tiedotus",
         "labels": {
           "fi": "Tiedotus",
-          "en": "Communications"
-        }
+          "en": "Communication"
+        },
+        "external": false
       },
       {
         "href": "/saannot",
         "labels": {
           "fi": "Säännöt",
           "en": "Rules"
-        }
+        },
+        "external": false
       },
       {
-        "href": "/talous",
+        "href": "/dokumentit",
         "labels": {
-          "fi": "Talous",
-          "en": "Finances"
-        }
-      },
-      {
-        "href": "/tunnukset",
-        "labels": {
-          "fi": "Tunnukset",
-          "en": "Credentials"
-        }
-      },
-      {
-        "href": "/vaalijarjestys",
-        "labels": {
-          "fi": "Vaalijärjestys",
-          "en": "Election order"
-        }
-      },
-      {
-        "href": "/tilinumerot",
-        "labels": {
-          "fi": "Tilinumerot",
-          "en": "Account numbers"
-        }
-      },
-      {
-        "href": "/yhteystiedot",
-        "labels": {
-          "fi": "Yhteystiedot",
-          "en": "Contact"
-        }
-      },
-      {
-        "href": "/brandiohje",
-        "labels": {
-          "fi": "Brandiohje",
-          "en": "Brand guide"
-        }
+          "fi": "Dokumentit",
+          "en": "Documents"
+        },
+        "external": false
       },
       {
         "href": "https://arkisto.tko-aly.fi/",
@@ -82,12 +59,44 @@
         "external": true
       },
       {
-        "href": "https://bbat.tko-aly.fi/",
+        "href": "/tunnukset",
         "labels": {
-          "fi": "Velat & maksut",
-          "en": "Debts & payments"
+          "fi": "Tunnukset",
+          "en": "Acknowledgments"
         },
-        "external": true
+        "external": false
+      },
+      {
+        "href": "/brandiohje",
+        "labels": {
+          "fi": "Brändiohje",
+          "en": "Brand guide"
+        },
+        "external": false
+      },
+      {
+        "href": "/yhteistiedot",
+        "labels": {
+          "fi": "Yhteistiedot",
+          "en": "Contact details"
+        },
+        "external": false
+      },
+      {
+        "href": "/yrityksille",
+        "labels": {
+          "fi": "Yrityksille",
+          "en": "For companies"
+        },
+        "external": false
+      },
+      {
+        "href": "/tietosuoja",
+        "labels": {
+          "fi": "Tietosuoja",
+          "en": "Privacy policy"
+        },
+        "external": false
       }
     ]
   },
@@ -103,46 +112,68 @@
     },
     "links": [
       {
+        "href": "/toiminta",
+        "labels": {
+          "fi": "Toiminta",
+          "en": "Activities"
+        },
+        "external": false
+      },
+      {
         "href": "/edunvalvonta",
         "labels": {
           "fi": "Edunvalvonta",
           "en": "Advocacy"
-        }
+        },
+        "external": false
       },
       {
-        "href": "/sitsit",
+        "href": "/kerhotoiminta",
         "labels": {
-          "fi": "Sitsit",
-          "en": "Sitsit"
-        }
+          "fi": "Kerhotoiminta",
+          "en": "Club activities"
+        },
+        "external": false
       },
       {
-        "href": "/vuosijuhlat",
+        "href": "/excursiot",
         "labels": {
-          "fi": "Vuosijuhlat",
-          "en": "Annual party"
-        }
+          "fi": "Excursiot",
+          "en": "Excursions"
+        },
+        "external": false
       },
       {
-        "href": "/liikunta",
+        "href": "/huvitoiminta",
         "labels": {
-          "fi": "Liikunta",
-          "en": "Sports"
-        }
+          "fi": "Huvitoiminta",
+          "en": "Recreational activities"
+        },
+        "external": false
+      },
+      {
+        "href": "/poytajuhlat",
+        "labels": {
+          "fi": "Pöytäjuhlat",
+          "en": "Tableparties"
+        },
+        "external": false
       },
       {
         "href": "/ruokavalitys",
         "labels": {
           "fi": "Ruokavälitys",
-          "en": "Food delivery"
-        }
+          "en": "Food delivery (RV)"
+        },
+        "external": false
       },
       {
-        "href": "/README",
+        "href": "/readme",
         "labels": {
-          "fi": "README",
-          "en": "README"
-        }
+          "fi": "README-lehti",
+          "en": "README-magazine"
+        },
+        "external": false
       },
       {
         "href": "https://blog.tko-aly.fi/",
@@ -155,9 +186,10 @@
     ]
   },
   {
+    "href": "/kalenteri",
     "labels": {
-      "fi": "Tapahtumat",
-      "en": "Events"
+      "fi": "Kalenteri",
+      "en": "Calendar"
     },
     "descriptions": {
       "fi": "Selaa tulevia tapahtumia ja lisää omasi yhteisökalenteriin.",
@@ -169,50 +201,40 @@
         "labels": {
           "fi": "Kalenteri",
           "en": "Calendar"
-        }
+        },
+        "external": false
       },
       {
-        "href": "/lisaa-tapahtuma",
+        "href": "/tapahtumajarkkays",
         "labels": {
-          "fi": "Lisää tapahtuma",
-          "en": "Add event"
-        }
-      }
-    ],
-    "href": "/kalenteri"
-  },
-  {
-    "href": "/turvallisuus",
-    "labels": {
-      "fi": "Turvallisuus",
-      "en": "Safety"
-    },
-    "descriptions": {
-      "fi": "Resursseja turvallisen, tasa-arvoisen ja kunnioittavan yhteisön rakentamiseen.",
-      "en": "Resources for building a safe, equal, and respectful community."
-    },
-    "links": [
+          "fi": "Tapahtumajärkkäys",
+          "en": "Organizing events"
+        },
+        "external": false
+      },
       {
         "href": "/hairinta",
         "labels": {
           "fi": "Häirintä",
-          "en": "Harassment"
-        }
+          "en": "Harrassment"
+        },
+        "external": false
       },
       {
-        "href": "https://www.tko-aly.fi/attachments/files/399/Yhdenvertaisuussuunnitelma_2024.pdf?1715249780",
+        "href": "/turva",
         "labels": {
-          "fi": "Yhdenvertaisuus",
-          "en": "Equality"
+          "fi": "Turvallisemman tilan periaatteet",
+          "en": "Principles for a safer space"
+        },
+        "external": false
+      },
+      {
+        "href": "https://bbat.tko-aly.fi/",
+        "labels": {
+          "fi": "Velat & maksut",
+          "en": "Debts & payments"
         },
         "external": true
-      },
-      {
-        "href": "/tietosuoja",
-        "labels": {
-          "fi": "Tietosuoja",
-          "en": "Privacy policy"
-        }
       }
     ]
   },
@@ -220,7 +242,7 @@
     "href": "/fukseille",
     "labels": {
       "fi": "Fukseille",
-      "en": "For freshmen"
+      "en": "For freshers"
     },
     "descriptions": {
       "fi": "Kaikki mitä uutena tietojenkäsittelytieteen opiskelijana Helsingin yliopistossa tarvitset.",
@@ -228,62 +250,44 @@
     },
     "links": [
       {
-        "href": "/jaseneksi",
+        "href": "/fukseille",
         "labels": {
-          "fi": "Liity jäseneksi",
-          "en": "Become a member"
-        }
+          "fi": "Fukseille",
+          "en": "For freshers"
+        },
+        "external": false
       },
       {
-        "href": "https://fuksiwiki.tko-aly.fi/Fuksiwiki",
+        "href": "/abeille",
+        "labels": {
+          "fi": "Abeille",
+          "en": "For abis"
+        },
+        "external": false
+      },
+      {
+        "href": "https://fuksiwiki.tko-aly.fi/",
         "labels": {
           "fi": "Fuksiwiki",
-          "en": "Fuksiwiki"
+          "en": "Fresherwiki"
         },
         "external": true
-      },
-      {
-        "href": "/fuksi-info",
-        "labels": {
-          "fi": "Fuksi-info",
-          "en": "Freshmen info"
-        }
       },
       {
         "href": "https://passi.tko-aly.fi/",
         "labels": {
           "fi": "Fuksipassi",
-          "en": "Freshmen pass"
-        },
-        "external": true
-      }
-    ]
-  },
-  {
-    "href": "/yritykset",
-    "labels": {
-      "fi": "Yritykset",
-      "en": "Companies"
-    },
-    "descriptions": {
-      "fi": "Mahdollisuuksia yrityksille tavoittaa lahjakkaita jäseniämme.",
-      "en": "Opportunities for companies to connect with our talented members."
-    },
-    "links": [
-      {
-        "href": "https://jobs.tko-aly.fi/en/list/open",
-        "labels": {
-          "fi": "Työpaikat",
-          "en": "Jobs"
+          "en": "Fresherpass"
         },
         "external": true
       },
       {
-        "href": "/yrityksille",
+        "href": "/jaseneksi",
         "labels": {
-          "fi": "Yrityksille",
-          "en": "For companies"
-        }
+          "fi": "Jäseneksi?",
+          "en": "Become a member"
+        },
+        "external": false
       }
     ]
   }
