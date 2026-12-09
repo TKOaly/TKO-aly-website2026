@@ -3,7 +3,7 @@ title: "Tunnukset"
 description: "TKO-älyn nauha ja muut yhdistyksen tunnukset."
 ---
 
-## TKO-älyn nauha
+## TKO-älyn jäsennauha
 
 TKO-älyn nauha on väritykseltään musta-kelta-musta. Sitä kannetaan tunnuksena kaikissa soveliaissa juhlatilaisuuksissa, kuten esimerkiksi omat ja muiden järjestöjen ja osakuntien vuosijuhlat ja muut pöytäjuhlat; siis aina kun kutsussa mainitaan akateemiset kunniamerkit tai -nauhat. TKO-älyn jäsenet voivat lunastaa TKO-älyn nauhaa TKO-älyn hallituksen jäseniltä Gurulassa.
 
@@ -33,7 +33,9 @@ Kunnianauhan jakamisesta päättää tavallisesti hallituksen puheenjohtaja yhde
 
 ![](/attachments/nauha.png)
 
-Järjestön värejä kannetaan niiden arvolle sopivalla tavalla, miehet oikealla olalla ja naiset vasemmalla olalla. Hyvä muistisääntö on, että akateemiset nauhaperinteet juontavat juurensa miekan nauhaan. Oikeakätinen mies pitää miekkaa vasemmalla kyljellä, joten nauha kulkee oikean olkapään yli. Naiset voivat myös tehdä nauhastaan ruusukkeen, sillä nauha ei saa koskettaa paljasta ihoa. Ruusuketta naiset pitävät vasemmalla puolella, kuten nauhaakin. Sopiva paikka on noin kämmenen kokoinen alue olkapään alapuolella. Mikäli nainen haluaa käyttää nauhaa pitkänä olkaimettoman iltapuvun kanssa, tulee se virittää kulkemaan puvun yläreunasta, ei yli olkapään.
+Järjestön värejä kannetaan niiden arvolle sopivalla tavalla, miehet oikealla olalla ja naiset vasemmalla olalla. Hyvä muistisääntö on, että akateemiset nauhaperinteet juontavat juurensa miekan nauhaan. Oikeakätinen mies pitää miekkaa vasemmalla kyljellä, joten nauha kulkee oikean olkapään yli. Jos käyttää liiviä, nauha laitetaan yleensä liivin alle siten, että nauha kuitenkin näkyy.
+
+Naiset voivat myös tehdä nauhastaan ruusukkeen, sillä nauha ei saa koskettaa paljasta ihoa. Ruusuketta naiset pitävät vasemmalla puolella, kuten nauhaakin. Sopiva paikka on noin kämmenen kokoinen alue olkapään alapuolella. Mikäli nainen haluaa käyttää nauhaa pitkänä olkaimettoman iltapuvun kanssa, tulee se virittää kulkemaan puvun yläreunasta, ei yli olkapään.
 
 Jos omistat useamman järjestön tai osakunnan värit, kerralla on tyylikästä pitää enintään kolmea nauhaa. Tietenkin oman järjestön ruusuke tai nauha on ylimpänä asussa. Joillekin aktiivisille ihmisille kertyy nauhoja huomattavasti kolmea yhtä aikaa kannettavaa enemmän. Valitettavasti ei ole tapaa, jolla kaikkia tärkeitä nauhoja voisi käyttää kerralla. Miehillä muiden nauhojen kiinnittäminen pahvilevyyn ja levyn kantaminen rintataskussa ei ole suositeltava tapa. Suositeltava ei ole myöskään naisilla toisinaan nähty vyötäröltä riippuva nauha, johon kiinnitetään muita nauhoja rusetteina, sillä nauhoja ei ole todellakaan tarkoitettu kannettaviksi polven tienoilla.
 
