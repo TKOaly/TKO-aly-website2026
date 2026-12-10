@@ -13,9 +13,12 @@ interface FooterLink {
 
 export default function FooterAdminClient({
   initialData,
+  initialVersion,
 }: {
   initialData: unknown
+  initialVersion: string
 }) {
+  const [version, setVersion] = useState(initialVersion)
   const [links, setLinks] = useState<FooterLink[]>(
     (initialData as FooterLink[]) || [],
   )
@@ -47,12 +50,16 @@ export default function FooterAdminClient({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ items: links }),
+        body: JSON.stringify({ items: links, version }),
       })
 
       if (!res.ok) {
-        throw new Error("Failed to save.")
+        const body = await res.json().catch(() => null)
+        throw new Error(body?.error ?? "Failed to save.")
       }
+
+      const saved = await res.json()
+      setVersion(saved.version)
 
       setStatus({ type: "success", message: "Footer saved successfully!" })
       router.refresh()

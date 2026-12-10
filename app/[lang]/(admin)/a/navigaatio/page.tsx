@@ -1,6 +1,6 @@
 import PageHeader from "@/components/PageHeader/PageHeader"
 import { getAsyncTranslation } from "@/app/i18n"
-import { readData } from "@/lib/dataStore"
+import { readVersioned } from "@/lib/dataStore"
 import NavAdminClient from "./NavAdminClient"
 
 const NavigationManagementPage = async ({
@@ -11,7 +11,7 @@ const NavigationManagementPage = async ({
   const { lang } = await params
   const { t } = await getAsyncTranslation(lang)
 
-  const navbarData = await readData("navbar")
+  const { data: navbarData, version } = await readVersioned("navbar")
 
   return (
     <main
@@ -31,7 +31,7 @@ const NavigationManagementPage = async ({
         })}
       />
       <div style={{ marginTop: "2rem" }}>
-        <NavAdminClient initialData={navbarData} />
+        <NavAdminClient initialData={navbarData} initialVersion={version} />
       </div>
     </main>
   )

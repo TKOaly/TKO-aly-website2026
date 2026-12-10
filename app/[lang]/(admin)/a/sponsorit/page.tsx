@@ -1,6 +1,6 @@
 import PageHeader from "@/components/PageHeader/PageHeader"
 import { getAsyncTranslation } from "@/app/i18n"
-import { readData } from "@/lib/dataStore"
+import { readVersioned } from "@/lib/dataStore"
 import SponsorsAdminClient from "./SponsorsAdminClient"
 
 const SponsorsManagementPage = async ({
@@ -11,7 +11,7 @@ const SponsorsManagementPage = async ({
   const { lang } = await params
   const { t } = await getAsyncTranslation(lang)
 
-  const sponsorsData = await readData("sponsors")
+  const { data: sponsorsData, version } = await readVersioned("sponsors")
 
   return (
     <main
@@ -31,7 +31,10 @@ const SponsorsManagementPage = async ({
         })}
       />
       <div style={{ marginTop: "2rem" }}>
-        <SponsorsAdminClient initialData={sponsorsData} />
+        <SponsorsAdminClient
+          initialData={sponsorsData}
+          initialVersion={version}
+        />
       </div>
     </main>
   )
