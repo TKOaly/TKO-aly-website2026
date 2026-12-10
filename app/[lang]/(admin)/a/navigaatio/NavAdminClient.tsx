@@ -20,9 +20,12 @@ interface NavSection {
 
 export default function NavAdminClient({
   initialData,
+  initialVersion,
 }: {
   initialData: unknown
+  initialVersion: string
 }) {
+  const [version, setVersion] = useState(initialVersion)
   const [sections, setSections] = useState<NavSection[]>(
     (initialData as NavSection[]) || [],
   )
@@ -66,6 +69,7 @@ export default function NavAdminClient({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          version,
           items: sections.map(section => ({
             ...section,
             href: section.href?.trim() ?? "",
@@ -77,6 +81,9 @@ export default function NavAdminClient({
         const body = await res.json().catch(() => null)
         throw new Error(body?.error ?? "Failed to save.")
       }
+
+      const saved = await res.json()
+      setVersion(saved.version)
 
       setStatus({ type: "success", message: "Navigation saved successfully!" })
       router.refresh()

@@ -13,9 +13,12 @@ interface Sponsor {
 
 export default function SponsorsAdminClient({
   initialData,
+  initialVersion,
 }: {
   initialData: unknown
+  initialVersion: string
 }) {
+  const [version, setVersion] = useState(initialVersion)
   const [sponsors, setSponsors] = useState<Sponsor[]>(
     (initialData as Sponsor[]) || [],
   )
@@ -46,12 +49,16 @@ export default function SponsorsAdminClient({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ items: sponsors }),
+        body: JSON.stringify({ items: sponsors, version }),
       })
 
       if (!res.ok) {
-        throw new Error("Failed to save.")
+        const body = await res.json().catch(() => null)
+        throw new Error(body?.error ?? "Failed to save.")
       }
+
+      const saved = await res.json()
+      setVersion(saved.version)
 
       setStatus({ type: "success", message: "Sponsors saved successfully!" })
       router.refresh()

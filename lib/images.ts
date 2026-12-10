@@ -91,25 +91,20 @@ export async function listImages(): Promise<StoredImage[]> {
     new ListObjectsV2Command({ Bucket: BUCKET, MaxKeys: 1000 }),
   )
 
-  return (
-    (result.Contents ?? [])
-      .map(object => {
-        const path = object.Key ?? ""
-        const key = path.startsWith(PREFIX) ? path.slice(PREFIX.length) : path
-        return { key, modified: object.LastModified }
-      })
-      // Leaves out everything else in the bucket, such as data/*.json
-      .filter(({ key }) => IMAGE_KEY_PATTERN.test(key))
-      .sort(
-        (a, b) => (b.modified?.getTime() ?? 0) - (a.modified?.getTime() ?? 0),
-      )
-      .slice(0, 200)
-      .map(({ key, modified }) => ({
-        key,
-        url: getPublicImageUrl(key),
-        uploadedAt: modified?.toISOString() ?? null,
-      }))
-  )
+  return (result.Contents ?? [])
+    .map(object => {
+      const path = object.Key ?? ""
+      const key = path.startsWith(PREFIX) ? path.slice(PREFIX.length) : path
+      return { key, modified: object.LastModified }
+    })
+    .filter(({ key }) => IMAGE_KEY_PATTERN.test(key))
+    .sort((a, b) => (b.modified?.getTime() ?? 0) - (a.modified?.getTime() ?? 0))
+    .slice(0, 200)
+    .map(({ key, modified }) => ({
+      key,
+      url: getPublicImageUrl(key),
+      uploadedAt: modified?.toISOString() ?? null,
+    }))
 }
 
 /** Returns null if there is no object at the given path in the bucket. */

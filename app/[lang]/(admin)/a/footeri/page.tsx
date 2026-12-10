@@ -1,6 +1,6 @@
 import PageHeader from "@/components/PageHeader/PageHeader"
 import { getAsyncTranslation } from "@/app/i18n"
-import { readData } from "@/lib/dataStore"
+import { readVersioned } from "@/lib/dataStore"
 import FooterAdminClient from "./FooterAdminClient"
 
 const FooterManagementPage = async ({
@@ -11,7 +11,7 @@ const FooterManagementPage = async ({
   const { lang } = await params
   const { t } = await getAsyncTranslation(lang)
 
-  const footerData = await readData("footer")
+  const { data: footerData, version } = await readVersioned("footer")
 
   return (
     <main
@@ -31,7 +31,7 @@ const FooterManagementPage = async ({
         })}
       />
       <div style={{ marginTop: "2rem" }}>
-        <FooterAdminClient initialData={footerData} />
+        <FooterAdminClient initialData={footerData} initialVersion={version} />
       </div>
     </main>
   )
