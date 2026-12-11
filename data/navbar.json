@@ -367,14 +367,6 @@
         "external": true
       },
       {
-        "href": "https://heppa.tko-aly.fi/",
-        "labels": {
-          "fi": "Elokuvaäänestykset",
-          "en": "Movie voting"
-        },
-        "external": true
-      },
-      {
         "href": "https://panini.tko-aly.fi/",
         "labels": {
           "fi": "Paninit",
@@ -407,14 +399,6 @@
         "external": true
       },
       {
-        "href": "https://kjyr.tko-aly.fi/",
-        "labels": {
-          "fi": "KJYR",
-          "en": "KJYR"
-        },
-        "external": true
-      },
-      {
         "href": "https://tko-aly.fi/kulari",
         "labels": {
           "fi": "Kululaskut",
@@ -439,14 +423,6 @@
         "external": true
       },
       {
-        "href": "https://wiki.tko-aly.fi/",
-        "labels": {
-          "fi": "Hallintowiki",
-          "en": "Adminwiki"
-        },
-        "external": true
-      },
-      {
         "href": "https://rv.tko-aly.fi/",
         "labels": {
           "fi": "RV-tili",
@@ -459,22 +435,6 @@
         "labels": {
           "fi": "RV statistikkaa",
           "en": "RV statistics"
-        },
-        "external": true
-      },
-      {
-        "href": "https://info.tko-aly.fi/",
-        "labels": {
-          "fi": "Infonäyttö",
-          "en": "Infoscreen"
-        },
-        "external": true
-      },
-      {
-        "href": "https://grafana.tko-aly.fi/",
-        "labels": {
-          "fi": "Grafana",
-          "en": "Grafana"
         },
         "external": true
       }
