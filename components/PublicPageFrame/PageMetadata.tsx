@@ -77,12 +77,14 @@ export default function PageMetadata({
         </div>
       )}
 
-      {coverImage && (
+      {coverImage ? (
         <figure className={styles.cover}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={coverImage} alt={coverImageAlt ?? ""} data-cover-image />
           {coverImageAlt && <figcaption>{coverImageAlt}</figcaption>}
         </figure>
+      ) : (
+        <hr></hr>
       )}
     </header>
   )
