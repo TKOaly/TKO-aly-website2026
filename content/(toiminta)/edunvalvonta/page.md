@@ -25,13 +25,13 @@ Löydät Helsingin yliopiston hallopedien listauksen myös Halloped-järjestelm�
 Tiedekuntaneuvosto käyttää päätösvaltaa tiedekunnan tasolla. Sen opiskelijajäsenet on valittu vuosiksi 2026 – 2028 ja toimikausi on kaksi (2) vuotta.
 
 - Minea Lundström (varajäsen Joar Jensén)
-- Aki LAaksonen (varajäsen YiHao Chen)
+- Aki Laaksonen (varajäsen YiHao Chen)
 - Ahmad Awan (varajäsen Kalpa Korottage Don)
 - Eetu Raunio (varajäsen Yinuo Zhao)
-  ​​​​​​- ​Buddhima Senarathna (varajäsen Kamlesh Kumar)
+- Buddhima Senarathna (varajäsen Kamlesh Kumar)
 - Elias Heiskanen (varajäsen Mohima Chowdhury)
-- ​​​​​​​Arushi ARora (varajäsen Rabeya Swachho)
-- ​​​​​​​Taavi Heikkilä (varajäsen Yelyzaveta Larkina)
+- Arushi Arora (varajäsen Rabeya Swachho)
+- Taavi Heikkilä (varajäsen Yelyzaveta Larkina)
 
 **Tietojenkäsittelytieteen kandiohjelman johtoryhmä**
 

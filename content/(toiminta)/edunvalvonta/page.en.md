@@ -15,7 +15,46 @@ Bodies with decision-making power include the management groups at department le
 
 ### Current student representatives
 
--- bleep bloop --
+**Last updated 27 August 2026**
+
+The student representatives in administration (known in Finnish as "hallopedit") can be reached by email at hallopedit at tko-aly.fi
+
+You can also find the list of the University of Helsinki's student representatives in the Halloped system.
+
+**Faculty Council of the Faculty of Science**  
+The Faculty Council exercises decision-making power at faculty level. Its student members have been elected for 2026 – 2028, and the term of office is two (2) years.
+
+- Minea Lundström (deputy Joar Jensén)
+- Aki Laaksonen (deputy YiHao Chen)
+- Ahmad Awan (deputy Kalpa Korottage Don)
+- Eetu Raunio (deputy Yinuo Zhao)
+- Buddhima Senarathna (deputy Kamlesh Kumar)
+- Elias Heiskanen (deputy Mohima Chowdhury)
+- Arushi Arora (deputy Rabeya Swachho)
+- Taavi Heikkilä (deputy Yelyzaveta Larkina)
+
+**Steering group of the Bachelor's Programme in Computer Science**
+
+- Matti Averio (no deputy)
+- Esamatti Karvonen (no deputy)
+
+**Steering group of the Master's Programme in Computer Science**
+
+- Henri Peurasaari (deputy Md Rabiul Khan)
+- Timo Paloneva (deputy Viljami Ilola)
+
+**Steering group of the Master's Programme in Data Science**
+
+- Niko Petjakko (deputy Dhyey Sampat)
+- Henrietta Homm (deputy Dominik Répás)
+
+**Steering group of the Bachelor's Programme in Science**
+
+- Artem Mkrtychyan (deputy Jamila Shulekha)
+- Joel Sam Johnson (deputy Hriday Agrawal)
+
+**Study officers**  
+You can find more about the study officers on the [Board](/hallitus#opintovastaava) page.
 
 ## Want to join?
 
