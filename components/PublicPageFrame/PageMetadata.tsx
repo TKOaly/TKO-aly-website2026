@@ -84,7 +84,7 @@ export default function PageMetadata({
           {coverImageAlt && <figcaption>{coverImageAlt}</figcaption>}
         </figure>
       ) : (
-        <hr></hr>
+        <hr />
       )}
     </header>
   )

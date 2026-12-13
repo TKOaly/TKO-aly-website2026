@@ -13,7 +13,6 @@ import { useState, useEffect, useRef } from "react"
 import fuksiDuck from "@/app/assets/fuksi-duck.svg"
 import neko from "@/app/assets/neko.svg"
 import orangeCat from "@/app/assets/orange-cat.svg"
-import aviatorDuck from "@/app/assets/aviator-duck.svg"
 import runningMan from "@/app/assets/running-man.svg"
 import sittingDuck from "@/app/assets/sitting-duck.svg"
 
@@ -32,7 +31,6 @@ const sectionImages: Record<
     image: StaticImageData
     bg?: string
     flush?: boolean
-    corner?: boolean
   }
 > = {
   yhdistys: { image: fuksiDuck, bg: "hsl(200 90% 72%)" },
@@ -41,12 +39,6 @@ const sectionImages: Record<
     image: runningMan,
     bg: "hsl(140 55% 72%)",
     flush: true,
-  },
-  turvallisuus: {
-    // rip in peace
-    image: aviatorDuck,
-    bg: "hsl(200 90% 72%)",
-    corner: true,
   },
   fukseille: { image: sittingDuck },
   palvelut: { image: neko, bg: "hsl(310 80% 65%)" },
@@ -288,7 +280,7 @@ function Navbar({
                     <div className={styles.megaMenuInner}>
                       {sectionImages[id] && (
                         <div
-                          className={`${styles.megaMenuImage} ${sectionImages[id].flush ? styles.megaMenuImageFlush : ""} ${sectionImages[id].corner ? styles.megaMenuImageCorner : ""}`}
+                          className={`${styles.megaMenuImage} ${sectionImages[id].flush ? styles.megaMenuImageFlush : ""}`}
                           style={
                             {
                               "--tile-bg": sectionImages[id].bg,

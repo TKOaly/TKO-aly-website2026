@@ -22,7 +22,6 @@ description: "The board members and officials of TKO-äly."
 - Buddhima Senaratha
 - Soumyadipta "Sammy" Kar
 - Tassu
-- Mittu Alho
 - Kauri-Viljar Vahter
 - Leevi Halme
 - Bryn Sloan
@@ -37,7 +36,6 @@ description: "The board members and officials of TKO-äly."
 ### Casual officer
 
 - Mariia "Martsu" Leventsova (casualvastaava(at)tko-aly.fi)
-- Mittu Alho
 
 ### Casual team
 
@@ -47,7 +45,7 @@ description: "The board members and officials of TKO-äly."
 - Ville-Petteri "VP" Juselius
 - Sakari "Kussi" Marttinen
 - Tassu
-- Joonatan Paalanen
+- Pihka Paalanen
 - Juuso Kosonen
 - Viljami Ilola
 
@@ -113,7 +111,6 @@ description: "The board members and officials of TKO-äly."
 
 - Mette Munne
 - Tassu
-- Mittu Alho
 - Juuso Kosonen
 - Ville-Petteri "VP" Juselius
 - Matias Jerkkola
@@ -130,7 +127,6 @@ description: "The board members and officials of TKO-äly."
 ### LAN team
 
 - Mio Argillander
-- Mittu Alho
 - Eemeli "Tuupe" Nurmi
 - Hermanni Sallinen
 - Mariia "Martsu" Leventsova
@@ -180,7 +176,6 @@ description: "The board members and officials of TKO-äly."
 - Juuso Kosonen
 - Khio Zahorsky
 - Oskar Blyt
-- Mittu Alho
 - Mariia "Martsu" Leventsova
 - Aapo Asikainen
 
@@ -224,7 +219,6 @@ description: "The board members and officials of TKO-äly."
 - Khio Zahorsky
 - Aleksanteri Perkkiö
 - Aapo Simola
-- Mittu Alho
 - Bryn Sloan
 - Leevi Halme
 - Sakari "Kussi" Marttinen
@@ -273,7 +267,7 @@ description: "The board members and officials of TKO-äly."
 
 ### Tärpistö officer
 
-- Joonatan Paalanen (tarpisto(at)tko-aly.fi)
+- Pihka Paalanen (tarpisto(at)tko-aly.fi)
 
 ### TEK liaison
 
@@ -297,7 +291,7 @@ description: "The board members and officials of TKO-äly."
 - Onerva Tuppurainen
 - Saga Kantola
 - Kauri-Viljar Vahter
-- Joonatan Paalanen
+- Pihka Paalanen
 - Alexandra Holvi
 - Noora Oljakka
 - Mikael Merentie

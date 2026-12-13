@@ -320,20 +320,6 @@
   object-position: left center;
 }
 
-/* Mascot floats in the bottom-right corner */
-.megaMenuImage.megaMenuImageCorner {
-  padding: 0;
-}
-
-.megaMenuImage.megaMenuImageCorner img {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  object-position: right bottom;
-}
-
 /* Slightly transparent tile colour that leaves the mascot opaque. */
 .megaMenuImage::before {
   content: "";
