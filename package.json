@@ -34,12 +34,12 @@
     "remark-mdx-frontmatter": "^6.0.0"
   },
   "devDependencies": {
-    "@eslint/css": "^0.14.1",
+    "@eslint/css": "^2.0.1",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
+    "eslint": "^10.17.0",
     "eslint-config-next": "16.5.1",
     "husky": "^9.1.7",
     "prettier": "^3.10.3",
