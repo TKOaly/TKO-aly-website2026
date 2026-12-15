@@ -43,6 +43,6 @@
     "eslint-config-next": "16.5.1",
     "husky": "^9.1.7",
     "prettier": "^3.10.3",
-    "typescript": "^5"
+    "typescript": "~6.0"
   }
 }
