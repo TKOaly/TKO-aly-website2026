@@ -13,6 +13,11 @@ const eslintConfig = defineConfig([
     extends: ["css/recommended"],
     rules: {
       "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
+      // Progressive enhancement: unsupported browsers just scroll-chain.
+      "css/use-baseline": [
+        "error",
+        { allowProperties: ["overscroll-behavior"] },
+      ],
     },
   },
   // Override default ignores of eslint-config-next.
