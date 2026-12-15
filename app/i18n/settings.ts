@@ -10,6 +10,8 @@ const runsOnServerSide = typeof window === "undefined"
 export const getOptions = (): InitOptions => ({
   supportedLngs: languages,
   fallbackLng: fallbackLang,
+  // Some sentences are split around a link and one half is "" in a language.
+  returnEmptyString: true,
   preload: runsOnServerSide ? languages : [],
   resources: {
     fi: { translations: fiTranslations },
