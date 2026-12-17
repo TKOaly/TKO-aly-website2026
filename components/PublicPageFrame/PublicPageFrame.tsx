@@ -35,14 +35,10 @@ export default function PublicPageFrame({
   headingMarks?: boolean
 }) {
   const pathname = usePathname()
-  const frameRef = useRef<HTMLDivElement>(null)
-  const sidebarRef = useRef<HTMLElement>(null)
   const tocDrawerRef = useRef<HTMLDialogElement>(null)
   const pageEndRef = useRef<HTMLDivElement>(null)
   const [atPageEnd, setAtPageEnd] = useState(false)
 
-  // Mobile: hide the floating contents button once the end-of-page
-  // actions come into view (and while scrolled past them, e.g. the footer).
   useEffect(() => {
     const end = pageEndRef.current
     if (!end) return
@@ -71,26 +67,6 @@ export default function PublicPageFrame({
   }
   const closeToc = () => tocDrawerRef.current?.close()
 
-  // Expose the sidebar's distance from the top of the document so CSS can
-  // size it to fit the viewport on first paint, before it becomes sticky.
-  useEffect(() => {
-    const frameEl = frameRef.current
-    const sidebar = sidebarRef.current
-    if (!frameEl || !sidebar) return
-
-    const update = () => {
-      // Measure the (non-sticky) grid parent: the sidebar itself is sticky, so
-      // its own position shifts with scroll and would skew the offset.
-      const anchor = sidebar.parentElement ?? sidebar
-      const top = anchor.getBoundingClientRect().top + window.scrollY
-      sidebar.style.setProperty("--sidebar-offset", `${Math.round(top)}px`)
-    }
-    update()
-
-    const observer = new ResizeObserver(update)
-    observer.observe(frameEl)
-    return () => observer.disconnect()
-  }, [])
   const pagePath = pathname.replace(/^\/(fi|en)/, "") || "/"
   const pageName = pagePath.split("/").filter(Boolean).pop() || "index"
   const editUrl = `${GITHUB_BLOB_BASE}/${sourceFile}`
@@ -104,7 +80,7 @@ export default function PublicPageFrame({
       : undefined
   return (
     <PageActionsContext.Provider value={{ editUrl }}>
-      <div ref={frameRef} className={styles.frame}>
+      <div className={styles.frame}>
         <Card className={styles.metadataCard}>
           <div className={styles.metadata} aria-label="Page metadata">
             <span className={styles.path}>
@@ -116,7 +92,7 @@ export default function PublicPageFrame({
         </Card>
 
         <div className={styles.contentGrid}>
-          <aside ref={sidebarRef} className={styles.sidebar}>
+          <aside className={styles.sidebar}>
             <Terminal
               className={styles.tocTerminal}
               barTitle="table of contents"
@@ -125,7 +101,9 @@ export default function PublicPageFrame({
             >
               <TableOfContents />
             </Terminal>
-            <Card>
+            <Card
+              className={`${styles.sidebarActions} ${atPageEnd ? styles.sidebarActionsVisible : ""}`}
+            >
               <div className={styles.actions}>
                 <a href={editUrl} target="_blank" rel="noreferrer">
                   <ExternalLink size={16} aria-hidden />{" "}
@@ -152,8 +130,11 @@ export default function PublicPageFrame({
               )}
               {children}
 
+              {/* Marks the end of the content for the observer above. */}
+              <div ref={pageEndRef} aria-hidden />
+
               {/* Mobile: full-width edit link at the end of the page. */}
-              <div ref={pageEndRef} className={styles.mobileActions}>
+              <div className={styles.mobileActions}>
                 <a href={editUrl} target="_blank" rel="noreferrer">
                   <ExternalLink size={18} aria-hidden />{" "}
                   {language.publicPage.editOnGitHub}
