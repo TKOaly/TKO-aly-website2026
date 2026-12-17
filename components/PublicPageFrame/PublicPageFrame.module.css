@@ -44,14 +44,9 @@
   width: fit-content;
 }
 
-.sidebar > * {
-  flex-shrink: 0;
-}
-
 .sidebar > .tocTerminal {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
   min-height: 10rem;
   /* Padding moves into the scrolling body below, so its scrollbar sits flush
      with the window edge and runs from the title bar to the bottom edge. */
@@ -290,9 +285,35 @@
   }
 
   .sidebar {
+    --sidebar-margin: var(--space-4);
     position: sticky;
-    top: calc(var(--space-16) + var(--space-4));
-    height: calc(100vh - var(--sidebar-offset, 12rem) - var(--space-8));
+    top: calc(var(--space-16) + var(--sidebar-margin));
+  }
+
+  .sidebar > .tocTerminal {
+    box-sizing: border-box;
+    height: calc(100vh - 2 * var(--space-16) - 2 * var(--sidebar-margin));
+  }
+
+  .sidebarActions {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s 0.2s;
+  }
+
+  .sidebarActions.sidebarActionsVisible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .sidebarActions,
+  .sidebarActions.sidebarActionsVisible {
+    transition: none;
   }
 }
 
