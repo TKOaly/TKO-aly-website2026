@@ -43,16 +43,22 @@
   }
 
   .logo {
+    --scale: var(--logo-scale, 1);
     position: absolute;
     top: 100%;
     left: 0;
     width: var(--navbar-logo-size);
     height: var(--navbar-logo-size);
     transform: translateY(
-        calc(var(--navbar-logo-offset) * var(--logo-scale, 1) - var(--space-16))
+        calc(var(--navbar-logo-offset) * var(--scale) - var(--space-16))
       )
-      scale(var(--logo-scale, 1));
+      scale(var(--scale));
     transform-origin: left top;
+    transition: transform 150ms ease;
+  }
+
+  .logoCompact .logo {
+    --scale: 0.5;
   }
 }
 
@@ -278,6 +284,36 @@
 
 .megaMenuOpen {
   display: flex;
+}
+
+/* Opening animation, only when the menu opens from the closed state.
+   The contents slide down inside the fading panel. Moving the panel itself
+   would paint it over the navbar's bottom edge while it slides. */
+.megaMenuAnimated {
+  animation: megaMenuFadeIn 150ms ease-out;
+}
+
+.megaMenuAnimated .megaMenuInner {
+  animation: megaMenuSlideDown 150ms ease-out;
+}
+
+@keyframes megaMenuFadeIn {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@keyframes megaMenuSlideDown {
+  from {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .megaMenuAnimated,
+  .megaMenuAnimated .megaMenuInner {
+    animation: none;
+  }
 }
 
 /* Blur backdrop shown behind mega menus */

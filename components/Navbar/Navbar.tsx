@@ -24,6 +24,8 @@ type Lang = "fi" | "en"
 /** Scroll distance (px) over which the desktop logo shrinks to half size. */
 const LOGO_SHRINK_DISTANCE = 96
 
+const MENU_OPEN_FALLBACK = 300
+
 // Decorative mascot and tile colour for each mega menu, keyed by sectionKey().
 const sectionImages: Record<
   string,
@@ -129,6 +131,46 @@ function Navbar({
   const lastScrollY = useRef(0)
   const navRef = useRef<HTMLElement>(null)
   const toggleRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const logoRef = useRef<HTMLImageElement>(null)
+  // The mega menu waiting for the logo to shrink before it opens.
+  const [pendingId, setPendingId] = useState<string | null>(null)
+  // Only a menu opened from the closed state animates in; switching between
+  // open menus does not replay the animation.
+  const [animateMenu, setAnimateMenu] = useState(true)
+
+  /** Shrinks the logo first and opens the mega menu once that is done. */
+  const openMegaMenu = (id: string) => {
+    const logoScale = parseFloat(
+      navRef.current?.style.getPropertyValue("--logo-scale") || "1",
+    )
+    // Another mega menu is open, or the logo is already small: no wait.
+    if (megaOpen || logoScale <= 0.5) {
+      setPendingId(null)
+      setAnimateMenu(!megaOpen)
+      setOpenId(id)
+      return
+    }
+    setPendingId(id)
+  }
+
+  useEffect(() => {
+    if (pendingId === null) return
+    const logo = logoRef.current
+    const open = () => {
+      setPendingId(null)
+      setAnimateMenu(true)
+      setOpenId(pendingId)
+    }
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === logo && event.propertyName === "transform") open()
+    }
+    const fallback = window.setTimeout(open, MENU_OPEN_FALLBACK)
+    logo?.addEventListener("transitionend", onTransitionEnd)
+    return () => {
+      window.clearTimeout(fallback)
+      logo?.removeEventListener("transitionend", onTransitionEnd)
+    }
+  }, [pendingId])
 
   useEffect(() => {
     // The desktop logo shrinks linearly from x1 at the top to x0.5 after
@@ -167,7 +209,9 @@ function Navbar({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || openId === null) return
+      if (event.key !== "Escape") return
+      setPendingId(null)
+      if (openId === null) return
       const id = openId
       setOpenId(null)
       toggleRefs.current[id]?.focus()
@@ -175,6 +219,7 @@ function Navbar({
 
     const onPointerDown = (event: PointerEvent) => {
       if (!navRef.current?.contains(event.target as Node)) {
+        setPendingId(null)
         setOpenId(null)
       }
     }
@@ -200,14 +245,16 @@ function Navbar({
 
   const userMenuId = "navbar-menu-user"
   const megaOpen = openId !== null && openId !== "user"
+  const logoCompact = megaOpen || pendingId !== null
 
   return (
     <nav
       ref={navRef}
-      className={`${styles.navbar} ${hidden ? styles.hidden : ""}`}
+      className={`${styles.navbar} ${hidden ? styles.hidden : ""} ${logoCompact ? styles.logoCompact : ""}`}
     >
       <ClientLink href="/" className={styles.logoLink}>
         <Image
+          ref={logoRef}
           src="/logo-yellow-on-black.png"
           className={styles.logo}
           width={256}
@@ -232,10 +279,11 @@ function Navbar({
                   key={id}
                   className={`${styles.navItem} ${isOpen ? styles.open : ""}`}
                   onPointerEnter={event => {
-                    if (event.pointerType === "mouse") setOpenId(id)
+                    if (event.pointerType === "mouse") openMegaMenu(id)
                   }}
                   onPointerLeave={event => {
                     if (event.pointerType !== "mouse") return
+                    setPendingId(null)
                     setOpenId(current => (current === id ? null : current))
                   }}
                   onBlur={event => {
@@ -264,16 +312,21 @@ function Navbar({
                       ref={el => {
                         toggleRefs.current[id] = el
                       }}
-                      onClick={() =>
-                        setOpenId(current => (current === id ? null : id))
-                      }
+                      onClick={() => {
+                        if (openId === id) {
+                          setPendingId(null)
+                          setOpenId(null)
+                        } else {
+                          openMegaMenu(id)
+                        }
+                      }}
                     >
                       <span aria-hidden>▼</span>
                     </button>
                   </div>
                   <div
                     id={panelId}
-                    className={`${styles.megaMenu} ${isOpen ? styles.megaMenuOpen : ""}`}
+                    className={`${styles.megaMenu} ${isOpen ? styles.megaMenuOpen : ""} ${isOpen && animateMenu ? styles.megaMenuAnimated : ""}`}
                     data-section={id}
                     hidden={!isOpen}
                   >
