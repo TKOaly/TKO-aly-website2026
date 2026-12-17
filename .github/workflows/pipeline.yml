@@ -31,8 +31,45 @@ jobs:
 
       - name: Check code format
         run: npm run format:check
+
+  docker-image:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    env:
+      EXPECTED_NODE_VERSION: v26.15.1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the production Docker image (no push)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: prod
+          push: false
+          pull: true
+          load: true
+          tags: main-site:ci
+          cache-from: type=gha
+
+      - name: Verify Node.js version inside the image
+        run: |
+          actual="$(docker run --rm main-site:ci node --version)"
+          echo "Node.js version in image: ${actual}"
+          if [ "${actual}" != "${EXPECTED_NODE_VERSION}" ]; then
+            echo "::error::Expected Node.js ${EXPECTED_NODE_VERSION} in the image, got ${actual}"
+            exit 1
+          fi
+
   push:
-    needs: build
+    needs: [build, docker-image]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
@@ -74,6 +111,7 @@ jobs:
         with:
           context: .
           push: true
+          pull: true
           build-args: |
             COMMIT_SHA=${{ steps.sha.outputs.value }}
           tags: ${{ steps.meta.outputs.tags }}
