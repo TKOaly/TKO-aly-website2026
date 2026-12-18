@@ -257,9 +257,10 @@ function Navbar({
           ref={logoRef}
           src="/logo-yellow-on-black.png"
           className={styles.logo}
-          width={256}
-          height={256}
+          width={116}
+          height={116}
           alt="TKO-aly logo"
+          loading="eager"
         />
       </ClientLink>
 

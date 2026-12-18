@@ -33,12 +33,6 @@
       "description": "typescript-eslint (via eslint-config-next) supports only TypeScript <6.1. Remove when it supports TS 7: https://github.com/typescript-eslint/typescript-eslint/issues/10940",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<6.1"
-    },
-    {
-      "description": "FullCalendar 7 is a rewrite: new class names and theming, locales moved, daygrid has no v7. Needs a manual migration of the calendar styles.",
-      "matchPackageNames": ["@fullcalendar/**"],
-      "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true
     }
   ]
 }
