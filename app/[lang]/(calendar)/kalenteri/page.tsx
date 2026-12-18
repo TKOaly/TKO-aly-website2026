@@ -26,17 +26,18 @@ export function processEvents(eventsData: Event[]): ProcessedEvent[] {
       const registrationEnds = event.registration_ends
         ? new Date(event.registration_ends)
         : null
-      const start = new Date(event.starts)
+      const dayEnd = new Date(event.starts)
+      dayEnd.setHours(23, 59, 59, 999)
       let backgroundColor: string
 
       if (!registrationStarts || !registrationEnds) {
         backgroundColor =
-          now < start ? STATUS_COLORS.noRegistration : STATUS_COLORS.passed
+          now <= dayEnd ? STATUS_COLORS.noRegistration : STATUS_COLORS.passed
       } else if (now >= registrationStarts && now <= registrationEnds) {
         backgroundColor = STATUS_COLORS.open
       } else if (now < registrationStarts) {
         backgroundColor = STATUS_COLORS.notOpen
-      } else if (now > start) {
+      } else if (now > dayEnd) {
         backgroundColor = STATUS_COLORS.passed
       } else {
         backgroundColor = STATUS_COLORS.closed

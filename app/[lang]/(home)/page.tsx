@@ -33,10 +33,11 @@ async function getUpcomingEvents() {
     if (!response.ok) return []
 
     const events: CalendarEvent[] = await response.json()
-    const now = new Date()
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
 
     return events
-      .filter(e => !e.deleted && e.starts && new Date(e.starts) >= now)
+      .filter(e => !e.deleted && e.starts && new Date(e.starts) >= today)
       .sort(
         (a, b) => new Date(a.starts).getTime() - new Date(b.starts).getTime(),
       )
