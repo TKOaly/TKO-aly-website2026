@@ -30,7 +30,9 @@
 
 .navButton:focus-visible,
 .item:focus-visible,
-.calendar :global(.fc-event):focus-visible {
+.eventLink:focus-visible,
+.moreLink:focus-visible,
+.popoverClose:focus-visible {
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }
@@ -107,56 +109,59 @@
   margin: 0;
 }
 
+/*
+ * FullCalendar 7 is used without a theme: skeleton.css only does the layout,
+ * and the classes below are attached through the calendar's *Class options.
+ */
 .calendar {
-  --fc-border-color: var(--color-border);
-  --fc-page-bg-color: transparent;
-  --fc-neutral-bg-color: transparent;
-  --fc-today-bg-color: transparent;
-
   font-family: monospace;
   font-size: 0.875rem;
 }
 
-.calendar :global(.fc) {
-  width: 100%;
-  height: auto;
-  background: transparent;
+/* Horizontal lines go on the rows: skeleton.css removes them from the cells. */
+.dayHeaderRow,
+.dayRow:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
 }
 
-.calendar :global(.fc-scrollgrid) {
-  border-width: 0;
+.dayHeader,
+.dayCell {
+  border-inline-start: 1px solid var(--color-border);
 }
 
-.calendar :global(.fc-theme-standard td),
-.calendar :global(.fc-theme-standard th) {
-  border-color: var(--color-border);
+.dayHeader:first-child,
+.dayCell:first-child {
+  border-inline-start: 0;
 }
 
-.calendar :global(.fc-col-header-cell) {
-  padding: var(--space-3) var(--space-2);
-  text-align: left;
-}
-
-.calendar :global(.fc-col-header-cell-cushion) {
+.dayHeader {
   color: var(--color-text-muted);
   font-size: 0.75rem;
-  text-decoration: none;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
-.calendar :global(.fc-daygrid-day-frame) {
-  min-height: 8rem;
+.dayHeaderInner {
+  padding: var(--space-3-5) var(--space-3);
 }
 
-.calendar :global(.fc-daygrid-day-number) {
+.dayRow {
+  /* 8rem of cell plus the line below it. */
+  min-height: calc(8rem + 1px);
+}
+
+.dayCellTop {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dayNumber {
   padding: var(--space-2);
-  color: var(--color-text);
   font-weight: 700;
-  text-decoration: none;
 }
 
-.calendar :global(.fc-day-other) {
+.otherDay {
   background: repeating-linear-gradient(
     135deg,
     transparent 0 6px,
@@ -164,32 +169,70 @@
   );
 }
 
-.calendar :global(.fc-day-other .fc-daygrid-day-number) {
+.otherDay .dayNumber {
   color: var(--color-text-muted);
-  opacity: 0.6;
+  opacity: 0.2;
 }
 
-.calendar :global(.fc-day-today) {
+.today {
   outline: 2px solid var(--yellow);
   outline-offset: -2px;
 }
 
-.calendar :global(.fc-day-today .fc-daygrid-day-number) {
+.today .dayNumber {
   margin: var(--space-1);
   padding: var(--space-0-5) var(--space-2);
   background: var(--yellow);
   color: var(--neutral-900);
 }
 
-.calendar :global(.fc-daygrid-event) {
-  margin: var(--space-0-5) var(--space-2);
-  border: 0;
-  background: transparent;
+.eventLink {
+  margin: var(--space-1) var(--space-0-5);
+  font-size: 0.85em;
+  color: var(--color-text);
+  text-decoration: none;
 }
 
-.calendar :global(.fc-daygrid-more-link) {
-  margin: 0 var(--space-2);
+.moreLink {
+  margin: var(--space-0-5) var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* "+N more" popover. It is rendered outside .calendar. */
+.popover {
+  /* Above the calendar card (20), below the navbar menus (998+). */
+  --fc-popover-z: 50;
+
+  width: 16rem;
+  padding-bottom: var(--space-2);
+  border: var(--border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  font-family: monospace;
+  font-size: 0.875rem;
+}
+
+.popoverHeader {
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+}
+
+.popoverClose {
+  position: absolute;
+  top: var(--space-1);
+  inset-inline-end: var(--space-1);
+  display: flex;
+  padding: var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
 }
 
 .event {

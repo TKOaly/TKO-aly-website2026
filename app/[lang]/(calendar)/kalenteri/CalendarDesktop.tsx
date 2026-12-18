@@ -1,12 +1,15 @@
 "use client"
 
 import { useMemo, useRef, useState } from "react"
-import FullCalendar from "@fullcalendar/react"
-import dayGridPlugin from "@fullcalendar/daygrid"
-import fiLocale from "@fullcalendar/core/locales/fi"
-import enGbLocale from "@fullcalendar/core/locales/en-gb"
-import type { DatesSetArg } from "@fullcalendar/core"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import FullCalendar, {
+  type CalendarRef,
+  type DatesSetInfo,
+} from "@fullcalendar/react"
+import dayGridPlugin from "@fullcalendar/react/daygrid"
+import fiLocale from "@fullcalendar/react/locales/fi"
+import enGbLocale from "@fullcalendar/react/locales/en-gb"
+import "@fullcalendar/react/skeleton.css"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 
 import { useTranslation } from "@/app/i18n/client"
 import Card from "@/components/Cards/Card"
@@ -15,6 +18,7 @@ import Terminal from "@/components/Cards/Terminal"
 import { dateLocale, formatTime, LEGEND } from "@/lib/calendarShared"
 import Swatch from "@/components/Swatch/Swatch"
 import styles from "./CalendarDesktop.module.css"
+import pageStyles from "./Kalenteri.module.css"
 import { EventListPanel } from "@/components/EventList/EventList"
 import type { ProcessedEvent } from "./types"
 
@@ -27,7 +31,7 @@ export default function CalendarDesktop({
 }) {
   const { t, lang } = useTranslation()
   const locale = dateLocale(lang)
-  const calendarRef = useRef<FullCalendar>(null)
+  const calendarRef = useRef<CalendarRef>(null)
   const [view, setView] = useState<{ start: Date; end: Date } | null>(null)
 
   const legendLabel = (key: (typeof LEGEND)[number]["key"]) =>
@@ -40,8 +44,6 @@ export default function CalendarDesktop({
         title: event.name || "Untitled Event",
         start: event.starts,
         url: `/kalenteri/${event.id}`,
-        backgroundColor: "transparent",
-        borderColor: "transparent",
         extendedProps: { statusColor: event.backgroundColor },
       })),
     [events],
@@ -56,7 +58,7 @@ export default function CalendarDesktop({
     .toLocaleDateString(locale, { month: "long" })
     .toUpperCase()
 
-  const handleDatesSet = (arg: DatesSetArg) => {
+  const handleDatesSet = (arg: DatesSetInfo) => {
     setView({ start: arg.view.currentStart, end: arg.view.currentEnd })
     onMonthChange(arg.view.currentStart)
   }
@@ -125,6 +127,28 @@ export default function CalendarDesktop({
             fixedWeekCount={false}
             dayMaxEvents={3}
             editable={false}
+            dayHeaderRowClass={styles.dayHeaderRow}
+            dayRowClass={styles.dayRow}
+            dayHeaderClass={info =>
+              info.inPopover ? styles.popoverHeader : styles.dayHeader
+            }
+            dayHeaderInnerClass={styles.dayHeaderInner}
+            dayCellClass={info =>
+              info.inPopover
+                ? ""
+                : [
+                    styles.dayCell,
+                    info.isOther ? styles.otherDay : "",
+                    info.isToday ? styles.today : "",
+                  ].join(" ")
+            }
+            dayCellTopClass={styles.dayCellTop}
+            dayCellTopInnerClass={styles.dayNumber}
+            eventClass={styles.eventLink}
+            moreLinkClass={styles.moreLink}
+            popoverClass={`${styles.popover} ${pageStyles.eventColors}`}
+            popoverCloseClass={styles.popoverClose}
+            popoverCloseContent={() => <X aria-hidden size={14} />}
             datesSet={handleDatesSet}
             events={calendarEvents}
             eventContent={arg => (

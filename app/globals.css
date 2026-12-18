@@ -301,9 +301,3 @@ body {
   white-space: nowrap;
   border: 0;
 }
-
-/* @fullcalendar styles */
-a.fc-event {
-  text-decoration: none;
-  color: var(--color-text);
-}
