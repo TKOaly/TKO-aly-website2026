@@ -93,14 +93,17 @@ export default function PublicPageFrame({
 
         <div className={styles.contentGrid}>
           <aside className={styles.sidebar}>
-            <Terminal
-              className={styles.tocTerminal}
-              barTitle="table of contents"
-              heading=""
-              mobileCollapsible={false}
-            >
-              <TableOfContents />
-            </Terminal>
+            {/* Bounds the sticky table of contents so it stops above the card. */}
+            <div>
+              <Terminal
+                className={styles.tocTerminal}
+                barTitle="table of contents"
+                heading=""
+                mobileCollapsible={false}
+              >
+                <TableOfContents />
+              </Terminal>
+            </div>
             <Card
               className={`${styles.sidebarActions} ${atPageEnd ? styles.sidebarActionsVisible : ""}`}
             >
