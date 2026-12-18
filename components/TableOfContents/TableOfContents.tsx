@@ -58,16 +58,16 @@ function collectHeadings(): TocItem[] {
   return tocItems
 }
 
+const ACTIVE_LINK_LEAD = 5
+
 export default function TableOfContents({
   inDrawer = false,
 }: {
-  /** Render inside the mobile drawer: always visible, full width. */
   inDrawer?: boolean
 } = {}) {
   const [items, setItems] = useState<TocItem[]>([])
   const [collected, setCollected] = useState(false)
   const [activeId, setActiveId] = useState<string>("")
-  // Accordions start open; clicking toggles them.
   const [manual, setManual] = useState<Record<string, boolean>>({})
   const pathname = usePathname()
   const navRef = useRef<HTMLElement>(null)
@@ -112,6 +112,24 @@ export default function TableOfContents({
     return () => window.removeEventListener("scroll", handleScroll)
   }, [items, activeId])
 
+  // Keep the list as tall as it has been (all accordions start open), so
+  // collapsing an accordion leaves the box the same size instead of
+  // shrinking it.
+  useEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    nav.style.minHeight = ""
+    let tallest = 0
+    const observer = new ResizeObserver(() => {
+      const height = nav.getBoundingClientRect().height
+      if (height <= tallest) return
+      tallest = height
+      nav.style.minHeight = `${height}px`
+    })
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [items])
+
   // Keep the active link visible when the ToC itself is scrollable. Scroll the
   // container directly (scrollIntoView would also scroll the page), and wait
   // until the active link has settled so fast page scrolling doesn't make the
@@ -134,11 +152,24 @@ export default function TableOfContents({
 
       const containerRect = container.getBoundingClientRect()
       const linkRect = link.getBoundingClientRect()
+      const item = link.closest("li")
+      const neighbour = item?.nextElementSibling ?? item?.previousElementSibling
+      const itemStep =
+        item && neighbour
+          ? Math.abs(
+              neighbour.getBoundingClientRect().top -
+                item.getBoundingClientRect().top,
+            )
+          : linkRect.height
+      const lead = Math.min(
+        ACTIVE_LINK_LEAD * itemStep,
+        (containerRect.height - linkRect.height) / 2,
+      )
       let delta = 0
       if (linkRect.top < containerRect.top) {
-        delta = linkRect.top - containerRect.top
+        delta = linkRect.top - containerRect.top - lead
       } else if (linkRect.bottom > containerRect.bottom) {
-        delta = linkRect.bottom - containerRect.bottom
+        delta = linkRect.bottom - containerRect.bottom + lead
       }
       if (delta === 0) return
 

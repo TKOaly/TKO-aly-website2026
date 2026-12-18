@@ -38,23 +38,23 @@
 }
 
 .sidebar {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-8);
   width: fit-content;
 }
 
-.sidebar > .tocTerminal {
+.sidebar .tocTerminal {
   display: flex;
   flex-direction: column;
-  min-height: 10rem;
   /* Padding moves into the scrolling body below, so its scrollbar sits flush
      with the window edge and runs from the title bar to the bottom edge. */
   --toc-bar-height: 2.125rem; /* the terminal's absolutely placed title bar */
   padding: var(--toc-bar-height) 0 0;
 }
 
-.sidebar > .tocTerminal > :not(:first-child) {
+.sidebar .tocTerminal > :not(:first-child) {
+  /* Sized by the list (the terminal's default flex-basis 0 would collapse it),
+     shrinking and scrolling once the terminal hits its max-height. */
+  flex: 0 1 auto;
   padding: calc(var(--space-12) - var(--toc-bar-height)) var(--space-4)
     var(--space-6);
 }
@@ -281,18 +281,37 @@
 
 @media (min-width: 768px) {
   .contentGrid {
+    position: relative;
     grid-template-columns: minmax(240px, 0.34fr) minmax(0, 1fr);
   }
 
+  /* Taken out of the flow and placed over its grid cell, so the row is as tall
+     as the content alone and the sidebar never stretches past it. */
   .sidebar {
     --sidebar-margin: var(--space-4);
-    position: sticky;
-    top: calc(var(--space-16) + var(--sidebar-margin));
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 
-  .sidebar > .tocTerminal {
+  .page {
+    grid-area: 1 / 2;
+  }
+
+  /* As tall as its list, up to the viewport (less the navbar and a margin,
+     above and below) or the content beside it, then it scrolls. */
+  .sidebar .tocTerminal {
+    position: sticky;
+    top: calc(var(--space-16) + var(--sidebar-margin));
     box-sizing: border-box;
-    height: calc(100vh - 2 * var(--space-16) - 2 * var(--sidebar-margin));
+    max-height: min(
+      100vh - 2 * var(--space-16) - 2 * var(--sidebar-margin),
+      100%
+    );
   }
 
   .sidebarActions {

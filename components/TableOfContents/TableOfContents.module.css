@@ -16,6 +16,12 @@
   }
 }
 
+/* Keep the list's margins inside the nav, so the height that the component
+   locks (see TableOfContents.tsx) includes them. */
+.toc > nav {
+  display: flow-root;
+}
+
 /* Mobile drawer: shown at every width and fills the sheet. */
 .toc.inDrawer {
   display: block;
